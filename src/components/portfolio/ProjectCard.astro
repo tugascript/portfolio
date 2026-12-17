@@ -1,14 +1,16 @@
 ---
 import type { OpenSourceProject } from "../../common/types";
 import PixelIcon from "../common/PixelIcon.astro";
-import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
 
 interface Props {
   project: OpenSourceProject;
   featured?: boolean;
+  cardId?: string;
 }
 
-const { project, featured = false } = Astro.props;
+const { project, featured = false, cardId } = Astro.props;
+const resolvedCardId =
+  cardId ?? `project-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const { urls } = project;
 const tags = project.tags ?? [];
 const languages = project.languages ?? [];
@@ -72,14 +74,39 @@ if (contributions.length === 1) {
   }
 }
 
+const projectInspectorData = {
+  name: project.name,
+  highlighted: project.highlighted,
+  status: project.status,
+  role: project.role,
+  timeline,
+  summary: project.summary,
+  primaryLanguage: project.primaryLanguage,
+  languages,
+  frameworks,
+  libraries,
+  tools,
+  databases,
+  tags,
+  links,
+  contributions: contributions.map((entry) => ({
+    label: pullRequestLabel(entry.pullRequestUrl),
+    pullRequestUrl: entry.pullRequestUrl,
+    issueUrl: entry.issueUrl ?? null,
+  })),
+};
+
 const showContributionsAccordion = contributions.length > 1;
 const showLinksNav = links.length > 0 || showContributionsAccordion;
+const bodyId = `${resolvedCardId}-body`;
 ---
 
 <article
   class:list={["y2k-project-card", { "y2k-project-card--featured": featured }]}
   data-languages={languages.join(",")}
   data-status={project.status}
+  data-project-name={project.name}
+  data-project-info={JSON.stringify(projectInspectorData)}
 >
   <header class="y2k-project-card__titlebar">
     <PixelIcon
@@ -87,10 +114,41 @@ const showLinksNav = links.length > 0 || showContributionsAccordion;
       size={14}
     />
     <h3>{project.name}</h3>
-    <WindowsButtonDecoration />
+    <div class="y2k-win-controls">
+      <button
+        type="button"
+        class="y2k-win-btn"
+        data-card-minimize={bodyId}
+        data-card-title={project.name}
+        aria-expanded="true"
+        aria-controls={bodyId}
+        aria-label={`Minimize ${project.name}`}
+        title={`Minimize ${project.name}`}
+      >
+        <PixelIcon name="minimize" size={10} />
+      </button>
+      <button
+        type="button"
+        class="y2k-win-btn"
+        data-card-inspect
+        aria-label={`Open ${project.name} properties`}
+        title={`${project.name} properties`}
+      >
+        <PixelIcon name="maximize" size={10} />
+      </button>
+      <button
+        type="button"
+        class="y2k-win-btn"
+        data-card-close
+        aria-label={`Close ${project.name}`}
+        title={`Close ${project.name}`}
+      >
+        <PixelIcon name="close" size={10} />
+      </button>
+    </div>
   </header>
 
-  <div class="y2k-project-card__body">
+  <div id={bodyId} class="y2k-project-card__body">
     <div class="y2k-project-card__meta">
       <span
         class:list={[

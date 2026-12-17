@@ -62,13 +62,14 @@ const countId = `${id}-count`;
   closeMessage={`Cannot close ${title} — open-source archive is read-only.`}
 >
   <div
-    data-filterable-collection={filterable ? "true" : undefined}
+    data-project-collection
+    data-filterable={filterable ? "true" : undefined}
     data-total-count={projects.length}
     data-count-id={countId}
   >
     {eyebrow && <p class="y2k-project-collection__eyebrow">{eyebrow}</p>}
 
-    {filterable && (
+    {filterable ? (
       <div class="y2k-filter-bar" role="region" aria-label="Filter projects">
         <div class="y2k-filter-row">
           <span class="y2k-filter-label">Language:</span>
@@ -130,49 +131,79 @@ const countId = `${id}-count`;
             type="button"
             class="y2k-btn y2k-filter-reset"
             data-filter-reset
+            data-meta-reset
             hidden
           >
             Reset filters
           </button>
         </div>
       </div>
-    )}
-
-    <div class="y2k-project-grid">
-      {projects.map((project) => (
-        <ProjectCard project={project} featured={featured} />
-      ))}
-    </div>
-
-    {filterable && (
-      <div class="y2k-empty-state" data-filter-empty hidden>
-        <p>0 projects match the selected filters.</p>
-        <button type="button" class="y2k-btn" data-filter-reset>
-          Reset filters
+    ) : (
+      <div
+        class="y2k-collection-restore-bar"
+        data-collection-restore-bar
+        hidden
+      >
+        <span
+          class="y2k-filter-summary"
+          data-collection-restore-summary
+          aria-live="polite"
+        />
+        <button
+          type="button"
+          class="y2k-btn y2k-filter-reset"
+          data-filter-reset
+          data-meta-reset
+        >
+          Restore closed
         </button>
       </div>
     )}
+
+    <div class="y2k-project-grid">
+      {projects.map((project, index) => (
+        <ProjectCard
+          project={project}
+          featured={featured}
+          cardId={`${id}-card-${index}`}
+        />
+      ))}
+    </div>
+
+    <div class="y2k-empty-state" data-filter-empty hidden>
+      <p data-empty-message>0 projects match the selected filters.</p>
+      <button type="button" class="y2k-btn" data-filter-reset>
+        Restore projects
+      </button>
+    </div>
   </div>
 </RetroWindow>
 
-{filterable && <script>
-  let filterController: AbortController | null = null;
+<script>
+  let collectionController: AbortController | null = null;
 
-  function initPortfolioFilters() {
-    filterController?.abort();
-    filterController = new AbortController();
-    const { signal } = filterController;
+  function initProjectCollections() {
+    collectionController?.abort();
+    collectionController = new AbortController();
+    const { signal } = collectionController;
 
-    const roots = document.querySelectorAll("[data-filterable-collection]");
+    const roots = document.querySelectorAll("[data-project-collection]");
     for (const root of roots) {
       if (!(root instanceof HTMLElement)) continue;
 
+      const isFilterable = root.dataset.filterable === "true";
       const totalCount = Number(root.dataset.totalCount ?? "0");
       const countEl = root.dataset.countId
         ? document.getElementById(root.dataset.countId)
         : null;
       const summaryEl = root.querySelector(".y2k-filter-summary");
+      const restoreBarEl = root.querySelector("[data-collection-restore-bar]");
+      const restoreSummaryEl = root.querySelector(
+        "[data-collection-restore-summary]",
+      );
       const emptyEl = root.querySelector("[data-filter-empty]");
+      const emptyMessageEl = root.querySelector("[data-empty-message]");
+      const metaResetBtn = root.querySelector("[data-meta-reset]");
       const resetButtons = root.querySelectorAll("[data-filter-reset]");
       const filterButtons = root.querySelectorAll("[data-filter-group]");
       const cards = root.querySelectorAll(".y2k-project-card");
@@ -180,42 +211,87 @@ const countId = `${id}-count`;
       let selectedLanguage = "all";
       let selectedStatus = "all";
 
-      function applyFilters(announce = true) {
+      function applyCollectionState(announceMessage?: string) {
         let visibleCount = 0;
+        let closedCount = 0;
+        let matchingNotClosed = 0;
+        let matchingTotal = 0;
 
         for (const card of cards) {
           if (!(card instanceof HTMLElement)) continue;
+          const isClosed = card.dataset.closed === "true";
+          if (isClosed) closedCount += 1;
+
           const langs = (card.dataset.languages ?? "")
             .split(",")
             .filter(Boolean);
           const status = card.dataset.status ?? "";
 
           const matchesLang =
-            selectedLanguage === "all" || langs.includes(selectedLanguage);
+            !isFilterable ||
+            selectedLanguage === "all" ||
+            langs.includes(selectedLanguage);
           const matchesStatus =
-            selectedStatus === "all" || status === selectedStatus;
-          const isMatch = matchesLang && matchesStatus;
+            !isFilterable ||
+            selectedStatus === "all" ||
+            status === selectedStatus;
+          const matchesFilter = matchesLang && matchesStatus;
 
-          card.hidden = !isMatch;
-          if (isMatch) visibleCount += 1;
+          if (matchesFilter) {
+            matchingTotal += 1;
+            if (!isClosed) matchingNotClosed += 1;
+          }
+
+          const shouldShow = !isClosed && matchesFilter;
+          card.hidden = !shouldShow;
+          if (shouldShow) visibleCount += 1;
         }
 
         const isFiltered =
-          selectedLanguage !== "all" || selectedStatus !== "all";
+          isFilterable &&
+          (selectedLanguage !== "all" || selectedStatus !== "all");
         const itemWord = visibleCount === 1 ? "item" : "items";
 
-        if (summaryEl) {
-          summaryEl.textContent = `Showing ${visibleCount} of ${totalCount} ${totalCount === 1 ? "item" : "items"}`;
-        }
         if (countEl) {
           countEl.textContent = `${visibleCount} ${itemWord}`;
         }
+
+        if (isFilterable && summaryEl) {
+          const closedSuffix =
+            closedCount > 0 ? ` (${closedCount} closed)` : "";
+          summaryEl.textContent = `Showing ${visibleCount} of ${totalCount} ${totalCount === 1 ? "item" : "items"}${closedSuffix}`;
+        }
+
+        if (!isFilterable && restoreBarEl instanceof HTMLElement) {
+          restoreBarEl.hidden = closedCount === 0;
+          if (restoreSummaryEl) {
+            restoreSummaryEl.textContent = `${closedCount} ${closedCount === 1 ? "project" : "projects"} closed`;
+          }
+        }
+
+        if (metaResetBtn instanceof HTMLButtonElement) {
+          metaResetBtn.hidden = !isFiltered && closedCount === 0;
+          if (isFiltered && closedCount > 0) {
+            metaResetBtn.textContent = "Reset all";
+          } else if (closedCount > 0) {
+            metaResetBtn.textContent = `Restore closed (${closedCount})`;
+          } else {
+            metaResetBtn.textContent = "Reset filters";
+          }
+        }
+
         if (emptyEl instanceof HTMLElement) {
           emptyEl.hidden = visibleCount > 0;
-        }
-        for (const btn of resetButtons) {
-          if (btn instanceof HTMLElement && btn.closest(".y2k-filter-meta")) {
-            btn.hidden = !isFiltered;
+          if (emptyMessageEl) {
+            if (!isFilterable) {
+              emptyMessageEl.textContent =
+                "All projects in this folder were closed.";
+            } else if (matchingTotal > 0 && matchingNotClosed === 0) {
+              emptyMessageEl.textContent = "All matching projects were closed.";
+            } else {
+              emptyMessageEl.textContent =
+                "0 projects match the selected filters.";
+            }
           }
         }
 
@@ -230,17 +306,10 @@ const countId = `${id}-count`;
           btn.setAttribute("aria-pressed", String(active));
         }
 
-        if (announce) {
-          const parts: string[] = [];
-          if (selectedLanguage !== "all") parts.push(selectedLanguage);
-          if (selectedStatus !== "all") parts.push(selectedStatus);
-          const statusMsg =
-            parts.length > 0
-              ? `Filter: ${parts.join(" + ")} · ${visibleCount} ${itemWord} shown`
-              : `Filters cleared · ${visibleCount} ${itemWord} shown`;
+        if (announceMessage) {
           window.dispatchEvent(
             new CustomEvent("y2k:status", {
-              detail: { message: statusMsg },
+              detail: { message: announceMessage },
             }),
           );
         }
@@ -260,7 +329,24 @@ const countId = `${id}-count`;
               selectedStatus =
                 selectedStatus === value && value !== "all" ? "all" : value;
             }
-            applyFilters(true);
+
+            applyCollectionState();
+
+            const visibleAfter = Array.from(cards).filter(
+              (c) => c instanceof HTMLElement && !c.hidden,
+            ).length;
+            const itemWord = visibleAfter === 1 ? "item" : "items";
+            const parts: string[] = [];
+            if (selectedLanguage !== "all") parts.push(selectedLanguage);
+            if (selectedStatus !== "all") parts.push(selectedStatus);
+            const msg =
+              parts.length > 0
+                ? `Filter: ${parts.join(" + ")} · ${visibleAfter} ${itemWord} shown`
+                : `Filters cleared · ${visibleAfter} ${itemWord} shown`;
+
+            window.dispatchEvent(
+              new CustomEvent("y2k:status", { detail: { message: msg } }),
+            );
           },
           { signal },
         );
@@ -271,16 +357,73 @@ const countId = `${id}-count`;
         resetBtn.addEventListener(
           "click",
           () => {
+            let restoredCount = 0;
+            for (const card of cards) {
+              if (
+                card instanceof HTMLElement &&
+                card.dataset.closed === "true"
+              ) {
+                delete card.dataset.closed;
+                restoredCount += 1;
+              }
+            }
             selectedLanguage = "all";
             selectedStatus = "all";
-            applyFilters(true);
+
+            const message =
+              restoredCount > 0
+                ? `Restored ${restoredCount} closed ${restoredCount === 1 ? "project" : "projects"}`
+                : `Filters cleared · ${totalCount} ${totalCount === 1 ? "item" : "items"} shown`;
+            applyCollectionState(message);
           },
           { signal },
         );
       }
+
+      root.addEventListener(
+        "click",
+        (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+
+          const minBtn = target.closest("[data-card-minimize]");
+          if (minBtn instanceof HTMLButtonElement) {
+            const card = minBtn.closest(".y2k-project-card");
+            const cardTitle = minBtn.dataset.cardTitle ?? "Project";
+            if (!card) return;
+
+            const shaded = card.classList.toggle("is-shaded");
+            minBtn.setAttribute("aria-expanded", String(!shaded));
+            const nextAction = shaded ? "Restore" : "Minimize";
+            minBtn.setAttribute("aria-label", `${nextAction} ${cardTitle}`);
+            minBtn.setAttribute("title", `${nextAction} ${cardTitle}`);
+            window.dispatchEvent(
+              new CustomEvent("y2k:status", {
+                detail: {
+                  message: shaded
+                    ? `Minimized ${cardTitle}`
+                    : `Restored ${cardTitle}`,
+                },
+              }),
+            );
+            return;
+          }
+
+          const closeBtn = target.closest("[data-card-close]");
+          if (closeBtn instanceof HTMLButtonElement) {
+            const card = closeBtn.closest(".y2k-project-card");
+            if (!(card instanceof HTMLElement)) return;
+
+            card.dataset.closed = "true";
+            const name = card.dataset.projectName ?? "project";
+            applyCollectionState(`Closed ${name}`);
+          }
+        },
+        { signal },
+      );
     }
   }
 
-  initPortfolioFilters();
-  document.addEventListener("astro:page-load", initPortfolioFilters);
-</script>}
+  initProjectCollections();
+  document.addEventListener("astro:page-load", initProjectCollections);
+</script>

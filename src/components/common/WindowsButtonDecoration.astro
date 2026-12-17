@@ -32,9 +32,15 @@ const {
     >
       <PixelIcon name="minimize" size={10} />
     </button>
-    <span class="y2k-win-btn y2k-win-btn--decorative" aria-hidden="true">
+    <button
+      type="button"
+      class="y2k-win-btn"
+      data-win-inner-maximize={windowTitle}
+      aria-label={`Maximize ${windowTitle}`}
+      title={`Maximize ${windowTitle}`}
+    >
       <PixelIcon name="maximize" size={10} />
-    </span>
+    </button>
     <button
       type="button"
       class="y2k-win-btn"

@@ -42,6 +42,12 @@ const menuLabels = [
         }
 
         document.documentElement.setAttribute("data-theme", theme);
+
+        try {
+          if (sessionStorage.getItem("tugascript-maximized") === "true") {
+            document.documentElement.setAttribute("data-maximized", "true");
+          }
+        } catch {}
       })();
     </script>
     <meta charset="utf-8" />
@@ -72,12 +78,22 @@ const menuLabels = [
             >
               <PixelIcon name="minimize" size={10} />
             </span>
-            <span
-              class="y2k-win-btn y2k-win-btn--decorative"
-              aria-hidden="true"
+            <button
+              type="button"
+              id="browser-maximize-btn"
+              class="y2k-win-btn"
+              data-win-maximize
+              aria-pressed="false"
+              aria-label="Maximize Netscape Navigator"
+              title="Maximize Netscape Navigator"
             >
-              <PixelIcon name="maximize" size={10} />
-            </span>
+              <span class="y2k-win-btn-icon-max" aria-hidden="true">
+                <PixelIcon name="maximize" size={10} />
+              </span>
+              <span class="y2k-win-btn-icon-restore" aria-hidden="true">
+                <PixelIcon name="restore" size={10} />
+              </span>
+            </button>
             <button
               type="button"
               class="y2k-win-btn"
@@ -127,9 +143,234 @@ const menuLabels = [
       </div>
     </div>
 
+    <dialog
+      id="y2k-bsod-modal"
+      class="y2k-bsod-dialog"
+      aria-labelledby="y2k-bsod-title"
+      aria-describedby="y2k-bsod-desc"
+    >
+      <div class="y2k-bsod-dialog__window">
+        <div class="y2k-title-bar">
+          <div class="y2k-title-bar__lead">
+            <PixelIcon name="bsod" size={16} />
+            <span id="y2k-bsod-title">Fatal Exception 0E</span>
+          </div>
+          <div class="y2k-win-controls">
+            <button
+              type="button"
+              class="y2k-win-btn"
+              data-bsod-close
+              aria-label="Close error dialog"
+              title="Close error dialog"
+            >
+              <PixelIcon name="close" size={10} />
+            </button>
+          </div>
+        </div>
+
+        <div class="y2k-bsod-dialog__body">
+          <div class="y2k-bsod-dialog__header">
+            <PixelIcon
+              name="bsod-screen"
+              size={32}
+              class="y2k-bsod-dialog__icon"
+            />
+            <div>
+              <p class="y2k-bsod-dialog__headline">
+                A fatal exception 0E has occurred at 0028:C0011E36 in VXD
+                MAXIMIZE(01).
+              </p>
+              <p id="y2k-bsod-desc" class="y2k-bsod-dialog__desc">
+                Cannot maximize this sub-window inside a Netscape frame.
+              </p>
+            </div>
+          </div>
+
+          <div class="y2k-bsod-screen" aria-hidden="true">
+            <div class="y2k-bsod-screen__badge-wrap">
+              <span class="y2k-bsod-screen__badge">Windows</span>
+            </div>
+            <p id="y2k-bsod-screen-msg">
+              A fatal exception 0E has occurred in Window.
+            </p>
+            <p>The current sub-window cannot be maximized on its own.</p>
+            <p>* Press OK to return to TugaScript.</p>
+            <p>* Press ESC or click × to keep pretending it's 1999.</p>
+          </div>
+
+          <div class="y2k-bsod-dialog__actions">
+            <button
+              type="button"
+              class="y2k-btn y2k-bsod-btn-primary"
+              data-bsod-close
+            >
+              OK
+            </button>
+            <button type="button" class="y2k-btn" data-bsod-maximize-outer>
+              Maximize Outer Window Instead
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="y2k-project-modal"
+      class="y2k-project-dialog"
+      aria-labelledby="y2k-project-modal-title"
+    >
+      <div class="y2k-project-dialog__window">
+        <div class="y2k-title-bar">
+          <div class="y2k-title-bar__lead">
+            <span class="y2k-proj-modal-icon-star" aria-hidden="true">
+              <PixelIcon name="folder-star" size={16} />
+            </span>
+            <span class="y2k-proj-modal-icon-folder" aria-hidden="true">
+              <PixelIcon name="folder" size={16} />
+            </span>
+            <span id="y2k-project-modal-title">Project - Properties</span>
+          </div>
+          <div class="y2k-win-controls">
+            <button
+              type="button"
+              class="y2k-win-btn"
+              data-project-modal-close
+              aria-label="Restore down"
+              title="Restore down"
+            >
+              <PixelIcon name="restore" size={10} />
+            </button>
+            <button
+              type="button"
+              class="y2k-win-btn"
+              data-project-modal-close
+              aria-label="Close properties"
+              title="Close"
+            >
+              <PixelIcon name="close" size={10} />
+            </button>
+          </div>
+        </div>
+
+        <div class="y2k-project-dialog__body">
+          <div class="y2k-project-dialog__header">
+            <span
+              class="y2k-proj-modal-icon-star y2k-project-dialog__hero-icon"
+              aria-hidden="true"
+            >
+              <PixelIcon name="folder-star" size={24} />
+            </span>
+            <span
+              class="y2k-proj-modal-icon-folder y2k-project-dialog__hero-icon"
+              aria-hidden="true"
+            >
+              <PixelIcon name="folder" size={24} />
+            </span>
+            <div class="y2k-project-dialog__heading">
+              <h3
+                id="y2k-project-modal-name"
+                class="y2k-project-dialog__name"
+              ></h3>
+              <div class="y2k-project-card__meta">
+                <span
+                  id="y2k-project-modal-status"
+                  class="y2k-project-status"
+                ></span>
+                <span id="y2k-project-modal-role"></span>
+                <span id="y2k-project-modal-timeline"></span>
+              </div>
+            </div>
+          </div>
+
+          <p
+            id="y2k-project-modal-summary"
+            class="y2k-project-dialog__summary"
+          ></p>
+
+          <fieldset class="y2k-groupbox">
+            <legend class="y2k-groupbox__legend">Tech Specs</legend>
+            <dl
+              id="y2k-project-modal-specs"
+              class="y2k-project-dialog__specs"
+            ></dl>
+          </fieldset>
+
+          <ul id="y2k-project-modal-tags" class="y2k-project-tags" hidden></ul>
+
+          <nav
+            id="y2k-project-modal-links"
+            class="y2k-project-links"
+            aria-label="Project links"
+            hidden
+          ></nav>
+
+          <div
+            id="y2k-project-modal-contributions"
+            class="y2k-project-dialog__contributions"
+            hidden
+          >
+            <p class="y2k-project-dialog__sublabel">Contributions</p>
+            <ul id="y2k-project-modal-contrib-list"></ul>
+          </div>
+
+          <div class="y2k-project-dialog__actions">
+            <button
+              type="button"
+              class="y2k-btn y2k-bsod-btn-primary"
+              data-project-modal-close
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
     <script>
+      const MAXIMIZE_STORAGE_KEY = "tugascript-maximized";
+
       let shellController: AbortController | null = null;
       let statusTimer: number | null = null;
+
+      function isWindowMaximized(): boolean {
+        return (
+          document.documentElement.getAttribute("data-maximized") === "true"
+        );
+      }
+
+      function syncMaximizeButton() {
+        const button = document.getElementById("browser-maximize-btn");
+        if (!button) return;
+
+        const maximized = isWindowMaximized();
+        const label = maximized
+          ? "Restore Down Netscape Navigator"
+          : "Maximize Netscape Navigator";
+        button.setAttribute("aria-pressed", String(maximized));
+        button.setAttribute("aria-label", label);
+        button.setAttribute("title", label);
+      }
+
+      function setWindowMaximized(maximized: boolean, announce = true) {
+        if (maximized) {
+          document.documentElement.setAttribute("data-maximized", "true");
+        } else {
+          document.documentElement.removeAttribute("data-maximized");
+        }
+
+        try {
+          sessionStorage.setItem(MAXIMIZE_STORAGE_KEY, String(maximized));
+        } catch {}
+
+        syncMaximizeButton();
+        if (announce) {
+          showStatusMessage(
+            maximized
+              ? "Window maximized — click Restore Down to shrink"
+              : "Window restored to desktop",
+          );
+        }
+      }
 
       function showStatusMessage(message: string) {
         const statusEl = document.getElementById("y2k-status-message");
@@ -154,10 +395,240 @@ const menuLabels = [
         }, 4500);
       }
 
+      function openBsodModal(winTitle: string) {
+        const dialog = document.getElementById("y2k-bsod-modal");
+        if (!(dialog instanceof HTMLDialogElement)) return;
+
+        const desc = document.getElementById("y2k-bsod-desc");
+        const screenMsg = document.getElementById("y2k-bsod-screen-msg");
+        const outerBtn = dialog.querySelector("[data-bsod-maximize-outer]");
+
+        if (desc) {
+          desc.textContent = `Cannot maximize "${winTitle}" inside a Netscape frame. Use the outer Netscape Navigator maximize button instead, or press OK to pretend this never happened.`;
+        }
+        if (screenMsg) {
+          screenMsg.textContent = `A fatal exception 0E has occurred in ${winTitle}.`;
+        }
+        if (outerBtn instanceof HTMLButtonElement) {
+          outerBtn.hidden = isWindowMaximized();
+        }
+
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        showStatusMessage(`Fatal Exception 0E: Cannot maximize ${winTitle}`);
+      }
+
+      type ProjectModalLink = {
+        label: string;
+        href: string;
+        external: boolean;
+      };
+
+      type ProjectModalContribution = {
+        label: string;
+        pullRequestUrl: string;
+        issueUrl: string | null;
+      };
+
+      type ProjectModalData = {
+        name: string;
+        highlighted: boolean;
+        status: string;
+        role: string;
+        timeline: string;
+        summary: string;
+        primaryLanguage: string;
+        languages: string[];
+        frameworks: string[];
+        libraries: string[];
+        tools: string[];
+        databases: string[];
+        tags: string[];
+        links: ProjectModalLink[];
+        contributions: ProjectModalContribution[];
+      };
+
+      function openProjectModal(data: ProjectModalData) {
+        const dialog = document.getElementById("y2k-project-modal");
+        if (!(dialog instanceof HTMLDialogElement)) return;
+
+        dialog.dataset.highlighted = String(data.highlighted);
+
+        const titleEl = document.getElementById("y2k-project-modal-title");
+        const nameEl = document.getElementById("y2k-project-modal-name");
+        const statusEl = document.getElementById("y2k-project-modal-status");
+        const roleEl = document.getElementById("y2k-project-modal-role");
+        const timelineEl = document.getElementById(
+          "y2k-project-modal-timeline",
+        );
+        const summaryEl = document.getElementById("y2k-project-modal-summary");
+        const specsEl = document.getElementById("y2k-project-modal-specs");
+        const tagsEl = document.getElementById("y2k-project-modal-tags");
+        const linksEl = document.getElementById("y2k-project-modal-links");
+        const contribWrapEl = document.getElementById(
+          "y2k-project-modal-contributions",
+        );
+        const contribListEl = document.getElementById(
+          "y2k-project-modal-contrib-list",
+        );
+
+        if (titleEl) titleEl.textContent = `${data.name} - Properties`;
+        if (nameEl) nameEl.textContent = data.name;
+        if (statusEl) {
+          statusEl.textContent = data.status;
+          statusEl.className = `y2k-project-status is-${data.status.toLowerCase()}`;
+        }
+        if (roleEl) roleEl.textContent = data.role;
+        if (timelineEl) timelineEl.textContent = data.timeline;
+        if (summaryEl) summaryEl.textContent = data.summary;
+
+        if (specsEl) {
+          const rows: [string, string][] = [
+            ["Primary", data.primaryLanguage],
+            ["Languages", data.languages.join(" · ") || "None"],
+          ];
+          if (data.frameworks.length > 0) {
+            rows.push(["Frameworks", data.frameworks.join(" · ")]);
+          }
+          if (data.libraries.length > 0) {
+            rows.push(["Libraries", data.libraries.join(" · ")]);
+          }
+          if (data.tools.length > 0) {
+            rows.push(["Tools", data.tools.join(" · ")]);
+          }
+          rows.push(["Storage", data.databases.join(" · ") || "None"]);
+
+          const specNodes = rows.map(([label, value]) => {
+            const row = document.createElement("div");
+            const dt = document.createElement("dt");
+            dt.textContent = label;
+            const dd = document.createElement("dd");
+            dd.textContent = value;
+            row.append(dt, dd);
+            return row;
+          });
+          specsEl.replaceChildren(...specNodes);
+        }
+
+        if (tagsEl) {
+          if (data.tags.length > 0) {
+            const tagNodes = data.tags.map((tag) => {
+              const li = document.createElement("li");
+              li.textContent = `#${tag}`;
+              return li;
+            });
+            tagsEl.replaceChildren(...tagNodes);
+            tagsEl.hidden = false;
+          } else {
+            tagsEl.replaceChildren();
+            tagsEl.hidden = true;
+          }
+        }
+
+        if (linksEl) {
+          if (data.links.length > 0) {
+            const linkNodes = data.links.map((link, index) => {
+              const a = document.createElement("a");
+              a.className = "y2k-btn";
+              a.href = link.href;
+              if (link.external) {
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+              }
+              a.textContent = index === 0 ? `> ${link.label}` : link.label;
+              return a;
+            });
+            linksEl.replaceChildren(...linkNodes);
+            linksEl.hidden = false;
+          } else {
+            linksEl.replaceChildren();
+            linksEl.hidden = true;
+          }
+        }
+
+        if (contribWrapEl && contribListEl) {
+          if (data.contributions.length > 1) {
+            const contribNodes = data.contributions.map((entry) => {
+              const li = document.createElement("li");
+              const prLink = document.createElement("a");
+              prLink.href = entry.pullRequestUrl;
+              prLink.target = "_blank";
+              prLink.rel = "noopener noreferrer";
+              prLink.textContent = entry.label;
+              li.append(prLink);
+
+              if (entry.issueUrl) {
+                const issueLink = document.createElement("a");
+                issueLink.href = entry.issueUrl;
+                issueLink.target = "_blank";
+                issueLink.rel = "noopener noreferrer";
+                issueLink.textContent = "Issue";
+                li.append(issueLink);
+              }
+              return li;
+            });
+            contribListEl.replaceChildren(...contribNodes);
+            contribWrapEl.hidden = false;
+          } else {
+            contribListEl.replaceChildren();
+            contribWrapEl.hidden = true;
+          }
+        }
+
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+        showStatusMessage(`Opened Properties: ${data.name}`);
+      }
+
       function initShellInteractions() {
         shellController?.abort();
         shellController = new AbortController();
         const { signal } = shellController;
+
+        syncMaximizeButton();
+
+        const bsodDialog = document.getElementById("y2k-bsod-modal");
+        if (bsodDialog instanceof HTMLDialogElement) {
+          bsodDialog.addEventListener(
+            "click",
+            (event) => {
+              if (event.target === bsodDialog) {
+                bsodDialog.close();
+              }
+            },
+            { signal },
+          );
+        }
+
+        const projectDialog = document.getElementById("y2k-project-modal");
+        if (projectDialog instanceof HTMLDialogElement) {
+          projectDialog.addEventListener(
+            "click",
+            (event) => {
+              if (event.target === projectDialog) {
+                projectDialog.close();
+              }
+            },
+            { signal },
+          );
+        }
+
+        const titlebar = document.querySelector(".y2k-browser-titlebar");
+        titlebar?.addEventListener(
+          "dblclick",
+          (event) => {
+            if (
+              !(event.target instanceof Element) ||
+              event.target.closest(".y2k-win-controls")
+            ) {
+              return;
+            }
+            setWindowMaximized(!isWindowMaximized());
+          },
+          { signal },
+        );
 
         window.addEventListener(
           "y2k:status",
@@ -178,6 +649,62 @@ const menuLabels = [
           (event) => {
             const target = event.target;
             if (!(target instanceof Element)) return;
+
+            const maxBtn = target.closest("[data-win-maximize]");
+            if (maxBtn instanceof HTMLButtonElement) {
+              setWindowMaximized(!isWindowMaximized());
+              return;
+            }
+
+            const innerMaxBtn = target.closest("[data-win-inner-maximize]");
+            if (innerMaxBtn instanceof HTMLButtonElement) {
+              openBsodModal(innerMaxBtn.dataset.winInnerMaximize ?? "Window");
+              return;
+            }
+
+            const bsodCloseBtn = target.closest("[data-bsod-close]");
+            if (bsodCloseBtn instanceof HTMLButtonElement) {
+              const dialog = document.getElementById("y2k-bsod-modal");
+              if (dialog instanceof HTMLDialogElement && dialog.open) {
+                dialog.close();
+              }
+              return;
+            }
+
+            const bsodOuterBtn = target.closest("[data-bsod-maximize-outer]");
+            if (bsodOuterBtn instanceof HTMLButtonElement) {
+              const dialog = document.getElementById("y2k-bsod-modal");
+              if (dialog instanceof HTMLDialogElement && dialog.open) {
+                dialog.close();
+              }
+              setWindowMaximized(true);
+              return;
+            }
+
+            const inspectBtn = target.closest("[data-card-inspect]");
+            if (inspectBtn instanceof HTMLButtonElement) {
+              const card = inspectBtn.closest(".y2k-project-card");
+              if (card instanceof HTMLElement && card.dataset.projectInfo) {
+                try {
+                  const parsed = JSON.parse(
+                    card.dataset.projectInfo,
+                  ) as ProjectModalData;
+                  openProjectModal(parsed);
+                } catch {}
+              }
+              return;
+            }
+
+            const projectCloseBtn = target.closest(
+              "[data-project-modal-close]",
+            );
+            if (projectCloseBtn instanceof HTMLButtonElement) {
+              const dialog = document.getElementById("y2k-project-modal");
+              if (dialog instanceof HTMLDialogElement && dialog.open) {
+                dialog.close();
+              }
+              return;
+            }
 
             const minimizeBtn = target.closest("[data-win-minimize]");
             if (minimizeBtn instanceof HTMLButtonElement) {

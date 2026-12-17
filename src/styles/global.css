@@ -221,6 +221,8 @@
 
   .y2k-browser-titlebar {
     margin-bottom: 2px;
+    user-select: none;
+    cursor: default;
   }
 
   .y2k-browser-titlebar__text {
@@ -470,6 +472,25 @@
 
   .y2k-win-btn--decorative {
     cursor: default;
+  }
+
+  .y2k-win-btn-icon-max,
+  .y2k-win-btn-icon-restore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .y2k-win-btn-icon-restore {
+    display: none;
+  }
+
+  html[data-maximized="true"] .y2k-win-btn-icon-max {
+    display: none;
+  }
+
+  html[data-maximized="true"] .y2k-win-btn-icon-restore {
+    display: inline-flex;
   }
 
   .y2k-accent-text {
@@ -1247,6 +1268,24 @@
     font-size: 0.75rem;
   }
 
+  .y2k-collection-restore-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    background-color: var(--color-y2k-panel);
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-darkest)
+      var(--color-y2k-bevel-darkest) var(--color-y2k-bevel-lightest);
+    box-shadow:
+      inset 1px 1px 0 var(--color-y2k-bevel-light),
+      inset -1px -1px 0 var(--color-y2k-bevel-dark);
+  }
+
   .y2k-empty-state {
     display: flex;
     flex-direction: column;
@@ -1290,6 +1329,24 @@
     box-shadow:
       inset 1px 1px 0 var(--color-y2k-bevel-light),
       inset -1px -1px 0 var(--color-y2k-bevel-dark);
+  }
+
+  .y2k-project-card.is-shaded {
+    height: auto;
+    align-self: start;
+  }
+
+  .y2k-project-card.is-shaded .y2k-project-card__body {
+    display: none;
+  }
+
+  .y2k-project-card.is-shaded .y2k-project-card__titlebar {
+    background: linear-gradient(
+      90deg,
+      var(--color-y2k-title-inactive-start) 0%,
+      var(--color-y2k-title-inactive-end) 100%
+    );
+    color: var(--color-y2k-title-inactive-text);
   }
 
   .y2k-project-card--featured {
@@ -1797,6 +1854,307 @@
 
   .y2k-blink {
     animation: y2k-blink 1s step-end infinite;
+  }
+
+  /* --------------------------------------------------------------------------
+   * Maximized Browser Shell & Wide-Screen Responsive Expansion
+   * ----------------------------------------------------------------------- */
+
+  html[data-maximized="true"] .y2k-container {
+    max-width: none;
+    padding: 0;
+  }
+
+  html[data-maximized="true"] .y2k-browser-window {
+    min-height: 100dvh;
+    border-width: 0;
+    box-shadow: none;
+  }
+
+  html[data-maximized="true"] .y2k-viewport {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  html[data-maximized="true"] .y2k-viewport > main {
+    margin-bottom: 0.875rem;
+  }
+
+  html[data-maximized="true"] .y2k-footer {
+    margin-top: auto;
+  }
+
+  html[data-maximized="true"] .y2k-bio-copy,
+  html[data-maximized="true"] .y2k-portfolio-intro {
+    max-width: 68ch;
+  }
+
+  @media (min-width: 72rem) {
+    html[data-maximized="true"] .y2k-skill-list,
+    html[data-maximized="true"] .y2k-project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * BSOD Fatal Exception Modal Dialog
+   * ----------------------------------------------------------------------- */
+
+  .y2k-bsod-dialog {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(32rem, calc(100vw - 1.5rem));
+    width: 100%;
+    color: var(--color-y2k-text);
+    overflow: visible;
+  }
+
+  .y2k-bsod-dialog::backdrop {
+    background: rgba(0, 0, 20, 0.58);
+  }
+
+  .y2k-bsod-dialog__window {
+    background-color: var(--color-y2k-panel);
+    padding: 3px;
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-darkest)
+      var(--color-y2k-bevel-darkest) var(--color-y2k-bevel-lightest);
+    box-shadow:
+      inset 1px 1px 0 var(--color-y2k-bevel-light),
+      inset -1px -1px 0 var(--color-y2k-bevel-dark),
+      6px 6px 0 var(--color-y2k-window-shadow);
+  }
+
+  .y2k-bsod-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 0.875rem;
+    background-color: var(--color-y2k-panel);
+  }
+
+  .y2k-bsod-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .y2k-bsod-dialog__icon {
+    flex-shrink: 0;
+  }
+
+  .y2k-bsod-dialog__headline {
+    margin: 0;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    color: var(--color-y2k-text);
+  }
+
+  .y2k-bsod-dialog__desc {
+    margin: 0.375rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-y2k-text);
+  }
+
+  .y2k-bsod-screen {
+    padding: 0.75rem;
+    background-color: #0000aa;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0 1px,
+      transparent 1px 3px
+    );
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-dark) var(--color-y2k-bevel-lightest)
+      var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-dark);
+    box-shadow: inset 1px 1px 0 var(--color-y2k-bevel-darkest);
+  }
+
+  .y2k-bsod-screen p {
+    margin: 0.25rem 0 0;
+  }
+
+  .y2k-bsod-screen__badge-wrap {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .y2k-bsod-screen__badge {
+    display: inline-block;
+    padding: 0.0625rem 0.5rem;
+    font-weight: 700;
+    color: #0000aa;
+    background-color: #c0c0c0;
+  }
+
+  .y2k-bsod-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .y2k-bsod-btn-primary {
+    min-width: 5.5rem;
+    outline: 1px solid var(--color-y2k-bevel-darkest);
+  }
+
+  /* --------------------------------------------------------------------------
+   * Win98 Project Properties Modal Dialog
+   * ----------------------------------------------------------------------- */
+
+  .y2k-project-dialog {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(38rem, calc(100vw - 1.5rem));
+    width: 100%;
+    color: var(--color-y2k-text);
+    overflow: visible;
+  }
+
+  .y2k-project-dialog::backdrop {
+    background: rgba(0, 0, 20, 0.58);
+  }
+
+  .y2k-project-dialog__window {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+    background-color: var(--color-y2k-panel);
+    padding: 3px;
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-darkest)
+      var(--color-y2k-bevel-darkest) var(--color-y2k-bevel-lightest);
+    box-shadow:
+      inset 1px 1px 0 var(--color-y2k-bevel-light),
+      inset -1px -1px 0 var(--color-y2k-bevel-dark),
+      6px 6px 0 var(--color-y2k-window-shadow);
+  }
+
+  .y2k-proj-modal-icon-star,
+  .y2k-proj-modal-icon-folder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .y2k-project-dialog[data-highlighted="true"] .y2k-proj-modal-icon-folder,
+  .y2k-project-dialog:not([data-highlighted="true"]) .y2k-proj-modal-icon-star {
+    display: none;
+  }
+
+  .y2k-project-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    margin-top: 2px;
+    padding: 0.875rem;
+    background-color: var(--color-y2k-surface);
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-dark) var(--color-y2k-bevel-lightest)
+      var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-dark);
+  }
+
+  .y2k-project-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .y2k-project-dialog__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .y2k-project-dialog__name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-y2k-accent);
+  }
+
+  .y2k-project-dialog__summary {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .y2k-project-dialog__specs {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  .y2k-project-dialog__specs div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .y2k-project-dialog__specs dt {
+    font-weight: 700;
+    color: var(--color-y2k-muted);
+  }
+
+  .y2k-project-dialog__specs dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .y2k-project-dialog__contributions {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+    background-color: var(--color-y2k-surface-soft);
+    border: 1px solid;
+    border-color: var(--color-y2k-bevel-dark) var(--color-y2k-bevel-lightest)
+      var(--color-y2k-bevel-lightest) var(--color-y2k-bevel-dark);
+  }
+
+  .y2k-project-dialog__sublabel {
+    margin: 0 0 0.375rem;
+    font-weight: 700;
+    color: var(--color-y2k-muted);
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+  }
+
+  .y2k-project-dialog__contributions ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .y2k-project-dialog__contributions li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .y2k-project-dialog__actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 0.25rem;
   }
 }
 
