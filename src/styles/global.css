@@ -994,15 +994,12 @@
   .y2k-groupbox {
     margin: 0;
     padding: 0.75rem;
-    border: 1px solid var(--color-y2k-bevel-dark);
-    box-shadow:
-      inset 1px 1px 0 var(--color-y2k-bevel-lightest),
-      1px 1px 0 var(--color-y2k-bevel-lightest);
-    background-color: var(--color-y2k-surface-soft);
+    border: 2px groove var(--color-y2k-bevel-lightest);
+    background-color: transparent;
   }
 
   .y2k-groupbox__legend {
-    padding: 0 0.375rem;
+    padding: 0 0.5rem;
     font-size: 0.8125rem;
     font-weight: 700;
     color: var(--color-y2k-accent);
