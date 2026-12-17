@@ -1,4 +1,6 @@
 ---
+import WebBadge from "../components/common/WebBadge.astro";
+
 type FooterLink = {
   readonly title: string;
   readonly href: string;
@@ -10,11 +12,20 @@ const footerLinks: FooterLink[] = [
   { title: "XING", href: "https://www.xing.com/profile/Afonso_Barracha" },
   { title: "DEV", href: "https://dev.to/tugascript" },
 ];
+
+const visitorDigits = "5361301".split("");
 ---
 
 <footer class="y2k-footer">
   <p>
-    You are visitor #<span class="y2k-counter">5361301</span>
+    You are visitor #
+    <span class="y2k-counter" aria-label="5361301">
+      {visitorDigits.map((digit) => (
+        <span class="y2k-counter-digit" aria-hidden="true">
+          {digit}
+        </span>
+      ))}
+    </span>
   </p>
 
   <nav class="y2k-footer-links mt-2" aria-label="Social links">
@@ -29,7 +40,15 @@ const footerLinks: FooterLink[] = [
     </ul>
   </nav>
 
-  <p class="mt-2">
+  <div class="y2k-badges" aria-hidden="true">
+    <WebBadge top="MADE WITH" bottom="NOTEPAD" variant="navy" />
+    <WebBadge top="NETSCAPE" bottom="NOW 4.0" variant="teal" />
+    <WebBadge top="BEST VIEWED" bottom="800×600" variant="slate" />
+    <WebBadge top="AUCKLAND" bottom="NEW ZEALAND" variant="forest" />
+    <WebBadge top="STATIC HTML" bottom="NO COOKIES" variant="amber" />
+  </div>
+
+  <p class="mt-3">
     Best viewed in Netscape Navigator 4.0 at 800x600{" "}
     <span
       class="y2k-blink block whitespace-nowrap sm:inline"

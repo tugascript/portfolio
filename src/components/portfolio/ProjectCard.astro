@@ -1,5 +1,6 @@
 ---
 import type { OpenSourceProject } from "../../common/types";
+import PixelIcon from "../common/PixelIcon.astro";
 import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
 
 interface Props {
@@ -77,11 +78,16 @@ const showLinksNav = links.length > 0 || showContributionsAccordion;
 
 <article
   class:list={["y2k-project-card", { "y2k-project-card--featured": featured }]}
+  data-languages={languages.join(",")}
+  data-status={project.status}
 >
   <header class="y2k-project-card__titlebar">
-    <span aria-hidden="true">{project.highlighted ? "★" : "▣"}</span>
+    <PixelIcon
+      name={project.highlighted ? "folder-star" : "folder"}
+      size={14}
+    />
     <h3>{project.name}</h3>
-    <WindowsButtonDecoration class="y2k-project-card__controls" />
+    <WindowsButtonDecoration />
   </header>
 
   <div class="y2k-project-card__body">
@@ -109,7 +115,18 @@ const showLinksNav = links.length > 0 || showContributionsAccordion;
     )}
 
     <details class="y2k-project-details">
-      <summary>stack-tech-specs.txt</summary>
+      <summary>
+        <PixelIcon name="file-text" size={14} />
+        <span>stack-tech-specs.txt</span>
+        <span class="y2k-project-details__chevron" aria-hidden="true">
+          <span class="y2k-project-details__chevron-down">
+            <PixelIcon name="chevron-down" size={12} />
+          </span>
+          <span class="y2k-project-details__chevron-up">
+            <PixelIcon name="chevron-up" size={12} />
+          </span>
+        </span>
+      </summary>
       <dl>
         <div>
           <dt>Primary</dt>
@@ -146,8 +163,12 @@ const showLinksNav = links.length > 0 || showContributionsAccordion;
               {links.length === 0 ? "> " : ""}Contributions (
               {contributions.length})
               <span class="y2k-project-contributions-icon" aria-hidden="true">
-                <span class="y2k-project-contributions-icon-open">V</span>
-                <span class="y2k-project-contributions-icon-close">X</span>
+                <span class="y2k-project-contributions-icon-open">
+                  <PixelIcon name="chevron-down" size={12} />
+                </span>
+                <span class="y2k-project-contributions-icon-close">
+                  <PixelIcon name="chevron-up" size={12} />
+                </span>
               </span>
             </summary>
             <ul>

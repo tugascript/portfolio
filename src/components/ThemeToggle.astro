@@ -46,10 +46,9 @@
     if (!button) return;
 
     const isDark = getTheme() === "dark";
-    button.setAttribute(
-      "aria-label",
-      isDark ? "Switch to light theme" : "Switch to dark theme",
-    );
+    const label = isDark ? "Switch to light theme" : "Switch to dark theme";
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
   }
 
   function setTheme(theme: "light" | "dark") {
@@ -58,6 +57,16 @@
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {}
     updateToggleButton();
+    window.dispatchEvent(
+      new CustomEvent("y2k:status", {
+        detail: {
+          message:
+            theme === "dark"
+              ? "Display Settings: Midnight Slate applied"
+              : "Display Settings: Win98 Teal applied",
+        },
+      }),
+    );
   }
 
   function initThemeToggle() {

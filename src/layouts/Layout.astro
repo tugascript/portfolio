@@ -3,6 +3,7 @@
 //(see "Cascading Order" in Astro's styling docs).
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
+import PixelIcon from "../components/common/PixelIcon.astro";
 import Y2KFooter from "./Y2KFooter.astro";
 
 interface Props {
@@ -14,6 +15,15 @@ const {
   title = "TugaScript",
   description = "Afonso Barracha's personal portfolio and open-source archive.",
 } = Astro.props;
+
+const menuLabels = [
+  { prefix: "F", rest: "ile" },
+  { prefix: "E", rest: "dit" },
+  { prefix: "V", rest: "iew" },
+  { prefix: "G", rest: "o" },
+  { prefix: "B", rest: "ookmarks" },
+  { prefix: "H", rest: "elp" },
+];
 ---
 
 <html lang="en">
@@ -45,15 +55,168 @@ const {
     <a href="#main-content" class="y2k-skip-link">
       Skip to main content
     </a>
+
     <div class="y2k-container">
-      <div class="y2k-frame">
+      <div class="y2k-browser-window">
+        <div class="y2k-title-bar y2k-browser-titlebar">
+          <div class="y2k-title-bar__lead">
+            <PixelIcon name="globe" size={16} />
+            <span class="y2k-browser-titlebar__text">
+              {title} - Netscape Navigator
+            </span>
+          </div>
+          <div class="y2k-win-controls">
+            <span
+              class="y2k-win-btn y2k-win-btn--decorative"
+              aria-hidden="true"
+            >
+              <PixelIcon name="minimize" size={10} />
+            </span>
+            <span
+              class="y2k-win-btn y2k-win-btn--decorative"
+              aria-hidden="true"
+            >
+              <PixelIcon name="maximize" size={10} />
+            </span>
+            <button
+              type="button"
+              class="y2k-win-btn"
+              data-win-close="Netscape Navigator"
+              data-close-message="Access Denied: Cannot close Netscape Navigator in Guest Mode."
+              aria-label="Close Netscape Navigator"
+              title="Close Netscape Navigator"
+            >
+              <PixelIcon name="close" size={10} />
+            </button>
+          </div>
+        </div>
+
+        <div class="y2k-menubar" aria-hidden="true">
+          {menuLabels.map((item) => (
+            <span class="y2k-menubar__item">
+              <u>{item.prefix}</u>
+              {item.rest}
+            </span>
+          ))}
+        </div>
+
         <Navbar />
-        <main id="main-content" tabindex="-1">
-          <slot />
-        </main>
-        <Y2KFooter />
+
+        <div class="y2k-viewport">
+          <main id="main-content" tabindex="-1">
+            <slot />
+          </main>
+          <Y2KFooter />
+        </div>
+
+        <div class="y2k-status-bar">
+          <div class="y2k-status-pane y2k-status-pane--main">
+            <PixelIcon name="file-text" size={14} />
+            <span id="y2k-status-message" role="status" aria-live="polite">
+              Done
+            </span>
+          </div>
+          <div class="y2k-status-pane y2k-status-pane--meta">
+            <span>Auckland, NZ</span>
+          </div>
+          <div class="y2k-status-pane y2k-status-pane--zone">
+            <PixelIcon name="lock" size={14} />
+            <span>Internet zone</span>
+          </div>
+        </div>
       </div>
     </div>
+
+    <script>
+      let shellController: AbortController | null = null;
+      let statusTimer: number | null = null;
+
+      function showStatusMessage(message: string) {
+        const statusEl = document.getElementById("y2k-status-message");
+        if (!statusEl) return;
+        const paneEl = statusEl.closest(".y2k-status-pane--main");
+
+        statusEl.textContent = message;
+        paneEl?.classList.toggle("is-active", message !== "Done");
+
+        if (statusTimer !== null) {
+          window.clearTimeout(statusTimer);
+        }
+        statusTimer = window.setTimeout(() => {
+          const current = document.getElementById("y2k-status-message");
+          if (current) {
+            current.textContent = "Done";
+            current
+              .closest(".y2k-status-pane--main")
+              ?.classList.remove("is-active");
+          }
+          statusTimer = null;
+        }, 4500);
+      }
+
+      function initShellInteractions() {
+        shellController?.abort();
+        shellController = new AbortController();
+        const { signal } = shellController;
+
+        window.addEventListener(
+          "y2k:status",
+          (event: Event) => {
+            if (
+              event instanceof CustomEvent &&
+              event.detail &&
+              typeof event.detail.message === "string"
+            ) {
+              showStatusMessage(event.detail.message);
+            }
+          },
+          { signal },
+        );
+
+        document.addEventListener(
+          "click",
+          (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) return;
+
+            const minimizeBtn = target.closest("[data-win-minimize]");
+            if (minimizeBtn instanceof HTMLButtonElement) {
+              const bodyId = minimizeBtn.dataset.winMinimize;
+              const winTitle = minimizeBtn.dataset.windowTitle ?? "Window";
+              const winEl = minimizeBtn.closest(".y2k-window");
+              if (!bodyId || !winEl) return;
+
+              const shaded = winEl.classList.toggle("is-shaded");
+              minimizeBtn.setAttribute("aria-expanded", String(!shaded));
+              const nextAction = shaded ? "Restore" : "Minimize";
+              minimizeBtn.setAttribute(
+                "aria-label",
+                `${nextAction} ${winTitle}`,
+              );
+              minimizeBtn.setAttribute("title", `${nextAction} ${winTitle}`);
+              showStatusMessage(
+                shaded ? `Minimized ${winTitle}` : `Restored ${winTitle}`,
+              );
+              return;
+            }
+
+            const closeBtn = target.closest("[data-win-close]");
+            if (closeBtn instanceof HTMLButtonElement) {
+              const winTitle = closeBtn.dataset.winClose ?? "Window";
+              const customMsg = closeBtn.dataset.closeMessage;
+              showStatusMessage(
+                customMsg ||
+                  `Access Denied: ${winTitle} is required by tugascript.dll.`,
+              );
+            }
+          },
+          { signal },
+        );
+      }
+
+      initShellInteractions();
+      document.addEventListener("astro:page-load", initShellInteractions);
+    </script>
   </body>
 </html>
 

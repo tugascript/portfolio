@@ -1,0 +1,17 @@
+---
+interface Props {
+  top: string;
+  bottom: string;
+  variant?: "navy" | "teal" | "slate" | "forest" | "amber";
+}
+
+const { top, bottom, variant = "navy" } = Astro.props;
+---
+
+<span
+  class:list={["y2k-web-badge", `y2k-web-badge--${variant}`]}
+  aria-hidden="true"
+>
+  <span class="y2k-web-badge__top">{top}</span>
+  <span class="y2k-web-badge__bottom">{bottom}</span>
+</span>

@@ -1,13 +1,13 @@
+---
+import PixelIcon from "../common/PixelIcon.astro";
+---
+
 <p class="mb-2 text-center">
-  <span class="y2k-construction">
-    <span class="y2k-blink" aria-hidden="true">
-      {" "}
-      ⚠{" "}
-    </span>{" "}
-    UNDER CONSTRUCTION{" "}
-    <span class="y2k-blink" aria-hidden="true">
-      {" "}
-      ⚠{" "}
+  <span class="y2k-construction-wrap">
+    <span class="y2k-construction">
+      <PixelIcon name="warning" size={14} class="y2k-blink" />
+      <span>UNDER CONSTRUCTION</span>
+      <PixelIcon name="warning" size={14} class="y2k-blink" />
     </span>
   </span>
 </p>

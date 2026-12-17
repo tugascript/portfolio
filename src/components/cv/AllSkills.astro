@@ -1,7 +1,7 @@
 ---
 import type { SkillsSection } from "./SkillsSection.astro";
 import SkillsSectionComponent from "./SkillsSection.astro";
-import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
+import RetroWindow from "../common/RetroWindow.astro";
 
 const languageSkills: SkillsSection = {
   category: "Languages I speak to computers",
@@ -71,13 +71,24 @@ const platformSkills: SkillsSection = {
 };
 ---
 
-<section id="all-skills" aria-labelledby="all-skills-title">
-  <div class="y2k-title-bar">
-    <h2 id="all-skills-title">my-tech-stack.exe</h2>
-    <WindowsButtonDecoration />
+<RetroWindow
+  id="all-skills"
+  title="my-tech-stack.exe"
+  icon="chip"
+  interactive
+  closeMessage="Cannot terminate my-tech-stack.exe: required by employability.sys."
+>
+  <div class="y2k-skill-legend" aria-hidden="true">
+    <span class="y2k-skill-legend__item">
+      <span class="y2k-skill-tag y2k-skill-tag--known">Production-tested</span>
+    </span>
+    <span class="y2k-skill-legend__item">
+      <span class="y2k-skill-tag y2k-skill-tag--learning">
+        Exploring / Learning
+      </span>
+    </span>
   </div>
-  <div class="y2k-panel">
-    <SkillsSectionComponent {...languageSkills} />
-    <SkillsSectionComponent {...platformSkills} />
-  </div>
-</section>
+
+  <SkillsSectionComponent {...languageSkills} />
+  <SkillsSectionComponent {...platformSkills} />
+</RetroWindow>

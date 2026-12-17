@@ -1,48 +1,55 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProjectCollection from "../components/portfolio/ProjectCollection.astro";
+import RetroWindow from "../components/common/RetroWindow.astro";
+import Divider from "../components/common/Divider.astro";
 import {
   activeProjects,
   allProjects,
   featuredProjects,
   projectLanguages,
 } from "../common/data/projects";
-import WindowsButtonDecoration from "../components/common/WindowsButtonDecoration.astro";
-import Divider from "../components/common/Divider.astro";
 ---
 
 <Layout
   title="Portfolio · TugaScript"
   description="Browse Afonso Barracha's open-source projects, stacks, and contributions in Go, Rust, TypeScript, Python, and Dart."
 >
-  <section class="y2k-portfolio-hero" aria-labelledby="portfolio-title">
-    <div class="y2k-title-bar">
-      <h1 id="portfolio-title">portfolio.exe</h1>
-      <WindowsButtonDecoration />
-    </div>
-    <div class="y2k-panel">
-      <p class="y2k-portfolio-kicker">C:\TUGASCRIPT\OPEN_SOURCE&gt;</p>
-      <p class="y2k-portfolio-intro">
-        Blah, blah, blah, I know how to code! Browse all the unpaid hours I've
-        spent proving it, check the archive, inspect the stack, or go straight
-        to the source.
-      </p>
-      <dl class="y2k-portfolio-stats" aria-label="Portfolio summary">
-        <div>
-          <dt>Projects</dt>
-          <dd>{allProjects.length}</dd>
-        </div>
-        <div>
-          <dt>Active</dt>
-          <dd>{activeProjects.length}</dd>
-        </div>
-        <div>
-          <dt>Languages</dt>
-          <dd>{projectLanguages.size}</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+  <RetroWindow
+    id="portfolio-hero"
+    title="portfolio.exe"
+    titleId="portfolio-title"
+    headingLevel="h1"
+    icon="terminal"
+    interactive
+    closeMessage="portfolio.exe is busy proving I know how to code."
+  >
+    <p class="y2k-dos-bar">
+      C:\TUGASCRIPT\OPEN_SOURCE&gt;
+      <span class="y2k-blink" aria-hidden="true">
+        _
+      </span>
+    </p>
+    <p class="y2k-portfolio-intro">
+      Blah, blah, blah, I know how to code! Browse all the unpaid hours I've
+      spent proving it, check the archive, inspect the stack, or go straight to
+      the source. Who cares now though, just prompt Claude bro!
+    </p>
+    <dl class="y2k-portfolio-stats" aria-label="Portfolio summary">
+      <div>
+        <dt>Projects</dt>
+        <dd>{allProjects.length}</dd>
+      </div>
+      <div>
+        <dt>Active</dt>
+        <dd>{activeProjects.length}</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>{projectLanguages.size}</dd>
+      </div>
+    </dl>
+  </RetroWindow>
 
   <Divider />
 
@@ -61,5 +68,6 @@ import Divider from "../components/common/Divider.astro";
     title="All projects"
     eyebrow="More than 20 years in the future?! Sorted newest first."
     projects={allProjects}
+    filterable
   />
 </Layout>

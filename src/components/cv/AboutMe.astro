@@ -1,5 +1,6 @@
 ---
-import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
+import RetroWindow from "../common/RetroWindow.astro";
+import PixelIcon from "../common/PixelIcon.astro";
 
 type AboutMe = {
   readonly name: string;
@@ -16,27 +17,38 @@ const aboutMe: AboutMe = {
 };
 ---
 
-<section id="about-me" aria-labelledby="about-me-title">
-  <div class="y2k-title-bar">
-    <span>Kia ora, I'm...</span>
-    <WindowsButtonDecoration />
-  </div>
-  <div class="y2k-panel">
-    <h1 id="about-me-title" class="text-2xl font-bold">
+<RetroWindow
+  id="about-me"
+  title="Kia ora, I'm..."
+  titleId="about-me-title"
+  headingLevel="span"
+  icon="computer"
+  interactive
+  closeMessage="Nice try — you can't close the hero section."
+>
+  <div class="y2k-hero-header">
+    <h1 id="about-me-title" class="y2k-hero-name">
       {aboutMe.name}
     </h1>
-    <p class="y2k-accent-text mt-1 font-bold">{aboutMe.jobTitle}</p>
-    <p class="mt-1 y2k-muted-text">
-      <span aria-hidden="true">☞ </span>
-      {aboutMe.location}
-    </p>
-    <p class="mt-2">{aboutMe.subtitle}</p>
+    <span class="y2k-status-pill" aria-hidden="true">
+      <span class="y2k-status-dot"></span>
+      ONLINE
+    </span>
   </div>
 
-  <div class="y2k-marquee-wrap mt-2" aria-hidden="true">
+  <p class="y2k-hero-job">{aboutMe.jobTitle}</p>
+
+  <p class="y2k-hero-location">
+    <PixelIcon name="pin" size={14} />
+    <span>{aboutMe.location}</span>
+  </p>
+
+  <p class="y2k-hero-subtitle">{aboutMe.subtitle}</p>
+
+  <div class="y2k-marquee-wrap" aria-hidden="true">
     <div class="y2k-marquee-inner">
       ★ {aboutMe.jobTitle} ★ {aboutMe.subtitle} ★ Welcome to TugaScript ★{" "}
       {aboutMe.jobTitle} ★ {aboutMe.subtitle} ★
     </div>
   </div>
-</section>
+</RetroWindow>

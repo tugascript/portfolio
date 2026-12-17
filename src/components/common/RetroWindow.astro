@@ -1,0 +1,72 @@
+---
+import PixelIcon, { type PixelIconName } from "./PixelIcon.astro";
+import WindowsButtonDecoration from "./WindowsButtonDecoration.astro";
+
+interface Props {
+  id: string;
+  title: string;
+  titleId?: string;
+  headingLevel?: "h1" | "h2" | "span";
+  icon?: PixelIconName;
+  badge?: string;
+  badgeId?: string;
+  interactive?: boolean;
+  closeMessage?: string;
+  class?: string;
+  panelClass?: string;
+}
+
+const {
+  id,
+  title,
+  titleId,
+  headingLevel = "h2",
+  icon,
+  badge,
+  badgeId,
+  interactive = true,
+  closeMessage,
+  class: className,
+  panelClass,
+} = Astro.props;
+
+const resolvedTitleId = titleId ?? `${id}-title`;
+const bodyId = `${id}-body`;
+---
+
+<section
+  id={id}
+  class:list={["y2k-window", className]}
+  aria-labelledby={resolvedTitleId}
+>
+  <header class="y2k-title-bar">
+    <div class="y2k-title-bar__lead">
+      {icon && <PixelIcon name={icon} size={16} />}
+      {headingLevel === "h1" ? (
+        <h1 id={resolvedTitleId}>{title}</h1>
+      ) : headingLevel === "h2" ? (
+        <h2 id={resolvedTitleId}>{title}</h2>
+      ) : (
+        <span>{title}</span>
+      )}
+    </div>
+
+    <div class="y2k-title-bar__actions">
+      {badge && (
+        <span id={badgeId} class="y2k-title-badge">
+          {badge}
+        </span>
+      )}
+      <WindowsButtonDecoration
+        interactive={interactive}
+        bodyId={bodyId}
+        windowTitle={title}
+        closeMessage={closeMessage}
+      />
+    </div>
+  </header>
+
+  <div id={bodyId} class:list={["y2k-window__body", panelClass]}>
+    <slot />
+  </div>
+</section>

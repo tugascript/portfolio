@@ -1,11 +1,61 @@
 ---
+import PixelIcon from "./PixelIcon.astro";
+
 interface Props {
   class?: string;
+  interactive?: boolean;
+  bodyId?: string;
+  windowTitle?: string;
+  closeMessage?: string;
 }
 
-const { class: className } = Astro.props;
+const {
+  class: className,
+  interactive = false,
+  bodyId,
+  windowTitle = "Window",
+  closeMessage,
+} = Astro.props;
 ---
 
-<span class={className} aria-hidden="true">
-  — <b>□</b> x
-</span>
+{interactive ? (
+  <div class:list={["y2k-win-controls", className]}>
+    <button
+      type="button"
+      class="y2k-win-btn"
+      data-win-minimize={bodyId}
+      data-window-title={windowTitle}
+      aria-expanded="true"
+      aria-controls={bodyId}
+      aria-label={`Minimize ${windowTitle}`}
+      title={`Minimize ${windowTitle}`}
+    >
+      <PixelIcon name="minimize" size={10} />
+    </button>
+    <span class="y2k-win-btn y2k-win-btn--decorative" aria-hidden="true">
+      <PixelIcon name="maximize" size={10} />
+    </span>
+    <button
+      type="button"
+      class="y2k-win-btn"
+      data-win-close={windowTitle}
+      data-close-message={closeMessage}
+      aria-label={`Close ${windowTitle}`}
+      title={`Close ${windowTitle}`}
+    >
+      <PixelIcon name="close" size={10} />
+    </button>
+  </div>
+) : (
+  <span class:list={["y2k-win-controls", className]} aria-hidden="true">
+    <span class="y2k-win-btn y2k-win-btn--decorative">
+      <PixelIcon name="minimize" size={10} />
+    </span>
+    <span class="y2k-win-btn y2k-win-btn--decorative">
+      <PixelIcon name="maximize" size={10} />
+    </span>
+    <span class="y2k-win-btn y2k-win-btn--decorative">
+      <PixelIcon name="close" size={10} />
+    </span>
+  </span>
+)}

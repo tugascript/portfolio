@@ -1,42 +1,66 @@
 ---
 import UnderConstruction from "./UnderConstruction.astro";
-import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
+import RetroWindow from "../common/RetroWindow.astro";
+import PixelIcon from "../common/PixelIcon.astro";
 ---
 
-<section id="contact-joke" aria-labelledby="contact-joke-title">
-  <div class="y2k-title-bar">
-    <h2 id="contact-joke-title">Error.exe</h2>
-    <WindowsButtonDecoration />
-  </div>
-
-  <div class="y2k-panel">
-    <div class="y2k-contact-joke">
-      <p class="y2k-contact-joke__intro mb-1">
+<RetroWindow
+  id="contact-joke"
+  title="Error.exe"
+  titleId="contact-joke-title"
+  headingLevel="h2"
+  icon="warning"
+  interactive
+  closeMessage="Cannot dismiss Error.exe — Auckland infrastructure is still under construction."
+>
+  <div class="y2k-error-dialog">
+    <div class="y2k-error-dialog__header">
+      <PixelIcon name="error-circle" size={32} class="y2k-error-dialog__icon" />
+      <p class="y2k-error-dialog__intro">
         Sh*t, wrong extension. This is Windows 98 not Mac OS X Public Beta! Like
         Auckland infrastructure it's always...
       </p>
+    </div>
 
-      <UnderConstruction />
+    <UnderConstruction />
 
-      <p class="y2k-contact-joke__cta">
-        While you wait, why don't you contact me on{" "}
-        <a
-          href="https://www.linkedin.com/in/afonso-barracha/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
-        , or check out my{" "}
-        <a
-          href="https://nz.seek.com/profiles/afonso-barracha-cn01p7463z"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SEEK profile
-        </a>{" "}
-        if you're here to offer me dollars?
-      </p>
+    <p class="y2k-error-dialog__cta">
+      While you wait, why don't you contact me on{" "}
+      <a
+        href="https://www.linkedin.com/in/afonso-barracha/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+      , or check out my{" "}
+      <a
+        href="https://nz.seek.com/profiles/afonso-barracha-cn01p7463z"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        SEEK profile
+      </a>{" "}
+      if you're here to offer me dollars?
+    </p>
+
+    <div class="y2k-error-dialog__actions">
+      <a
+        class="y2k-btn"
+        href="https://www.linkedin.com/in/afonso-barracha/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        &gt; Open LinkedIn
+      </a>
+      <a
+        class="y2k-btn"
+        href="https://nz.seek.com/profiles/afonso-barracha-cn01p7463z"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        &gt; View SEEK Profile
+      </a>
     </div>
   </div>
-</section>
+</RetroWindow>

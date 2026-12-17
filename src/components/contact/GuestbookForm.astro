@@ -1,50 +1,106 @@
 ---
-import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
+import RetroWindow from "../common/RetroWindow.astro";
+import PixelIcon from "../common/PixelIcon.astro";
 ---
 
-<section id="guestbook-form" aria-labelledby="contact-me-title">
-  <div class="y2k-title-bar">
-    <h1 id="contact-me-title">Guestbook.app</h1>
-    <WindowsButtonDecoration />
-  </div>
+<RetroWindow
+  id="guestbook-form"
+  title="Guestbook.app"
+  titleId="contact-me-title"
+  headingLevel="h1"
+  icon="book"
+  interactive
+  closeMessage="Guestbook.app is not responding. Wait or try LinkedIn."
+>
+  <p class="mb-4 font-bold text-center">★ Sign my guestbook! ★</p>
 
-  <div class="y2k-panel">
-    <p class="mb-4 font-bold text-center">★ Sign my guestbook! ★</p>
+  <form aria-label="Guestbook form (decorative)">
+    <label class="y2k-guestbook-label" for="guestbook-name">
+      Your Name:
+    </label>
+    <input
+      id="guestbook-name"
+      class="y2k-guestbook-field mb-3"
+      type="text"
+      disabled
+      placeholder="Cool Recruiter From Cool Company"
+    />
+    <label class="y2k-guestbook-label" for="guestbook-email">
+      E-Mail Address:
+    </label>
+    <input
+      id="guestbook-email"
+      class="y2k-guestbook-field mb-3"
+      type="email"
+      disabled
+      placeholder="nigerian.prince@totally-not-a-scam.co.nz"
+    />
+    <label class="y2k-guestbook-label" for="guestbook-message">
+      Your Message:
+    </label>
+    <textarea
+      id="guestbook-message"
+      class="y2k-guestbook-field mb-3"
+      rows="6"
+      disabled
+      placeholder="Cool site bruv!!! You're hired!"
+    ></textarea>
+    <button type="button" id="guestbook-submit" class="y2k-btn">
+      <PixelIcon name="play" size={10} />
+      <span>Sign Guestbook</span>
+    </button>
 
-    <form aria-label="Guestbook form (decorative)">
-      <label class="y2k-guestbook-label" for="guestbook-name">
-        Your Name:
-      </label>
-      <input
-        id="guestbook-name"
-        class="y2k-guestbook-field mb-3"
-        type="text"
-        disabled
-        placeholder="Cool Recruiter From Cool Company"
-      />
-      <label class="y2k-guestbook-label" for="guestbook-email">
-        E-Mail Address:
-      </label>
-      <input
-        id="guestbook-email"
-        class="y2k-guestbook-field mb-3"
-        type="email"
-        disabled
-        placeholder="nigerian.prince@totally-not-a-scam.co.nz"
-      />
-      <label class="y2k-guestbook-label" for="guestbook-message">
-        Your Message:
-      </label>
-      <textarea
-        id="guestbook-message"
-        class="y2k-guestbook-field mb-3"
-        rows="6"
-        disabled
-        placeholder="Cool site bruv!!! You're hired!"
-      ></textarea>
-      <button type="button" class="y2k-btn" disabled>
-        ► Sign Guestbook
-      </button>
-    </form>
-  </div>
-</section>
+    <div
+      id="guestbook-feedback"
+      class="y2k-inline-alert"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <PixelIcon name="warning" size={16} />
+      <span id="guestbook-feedback-text"></span>
+    </div>
+  </form>
+</RetroWindow>
+
+<script>
+  const QUIPS = [
+    "Error 0x1999: Guestbook.app requires Mac OS X Public Beta — see Error.exe below!",
+    "Still Windows 98! Your message could not be faxed to Auckland.",
+    "404 Guestbook Server Not Found. LinkedIn and SEEK are still online though!",
+  ];
+
+  let guestbookController: AbortController | null = null;
+
+  function initGuestbookJoke() {
+    guestbookController?.abort();
+    guestbookController = new AbortController();
+    const { signal } = guestbookController;
+
+    const button = document.getElementById("guestbook-submit");
+    const feedback = document.getElementById("guestbook-feedback");
+    const feedbackText = document.getElementById("guestbook-feedback-text");
+    if (!button || !feedback || !feedbackText) return;
+
+    let clickIndex = 0;
+
+    button.addEventListener(
+      "click",
+      () => {
+        const message = QUIPS[clickIndex % QUIPS.length];
+        clickIndex += 1;
+        feedbackText.textContent = message;
+        feedback.hidden = false;
+        window.dispatchEvent(
+          new CustomEvent("y2k:status", {
+            detail: { message },
+          }),
+        );
+      },
+      { signal },
+    );
+  }
+
+  initGuestbookJoke();
+  document.addEventListener("astro:page-load", initGuestbookJoke);
+</script>
