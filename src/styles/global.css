@@ -7,17 +7,20 @@
 
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --color-y2k-page: #c0c0c0;
   --color-y2k-panel: #d4d0c8;
-  --color-y2k-surface: #EEEEEE;
+  --color-y2k-surface: #eeeeee;
   --color-y2k-highlight: #ffffff;
   --color-y2k-shadow: #000000;
   --color-y2k-link: #0000ee;
   --color-y2k-visited: #551a8b;
   --color-y2k-text: #000000;
   --color-y2k-title-start: #0a246a;
-  --color-y2k-title-end: #a6caf0;
+  --color-y2k-title-end: #2b5ca8;
   --color-y2k-title-text: #ffffff;
+  --color-y2k-accent: #0a246a;
+  --color-y2k-focus: #0a246a;
   --color-y2k-neon: #ff00ff;
   --color-y2k-construction: #ffff00;
   --color-y2k-construction-text: #000000;
@@ -29,35 +32,36 @@
   --color-y2k-marquee-text: #00ff00;
   --color-y2k-counter-bg: #000000;
   --color-y2k-counter-text: #00ff00;
-  --color-y2k-brand-shadow: #000000;
   --color-y2k-muted: #555555;
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --color-y2k-page: #1e1e3f;
-  --color-y2k-panel: #4a4a6a;
+  --color-y2k-panel: #3c3c5c;
   --color-y2k-surface: #2a2a44;
   --color-y2k-highlight: #8888aa;
   --color-y2k-shadow: #111122;
-  --color-y2k-link: #6b9fff;
-  --color-y2k-visited: #c792ea;
-  --color-y2k-text: #e8e8e8;
-  --color-y2k-title-start: #5b84c4;
-  --color-y2k-title-end: #4a6a9a;
-  --color-y2k-title-text: #e8e8e8;
+  --color-y2k-link: #9ec2ff;
+  --color-y2k-visited: #dfb5ff;
+  --color-y2k-text: #ededf5;
+  --color-y2k-title-start: #2f4f8a;
+  --color-y2k-title-end: #1f3766;
+  --color-y2k-title-text: #ffffff;
+  --color-y2k-accent: #a4c8ff;
+  --color-y2k-focus: #a4c8ff;
   --color-y2k-neon: #ff66ff;
   --color-y2k-construction: #cccc00;
   --color-y2k-construction-text: #111122;
   --color-y2k-ongoing: #39d353;
   --color-y2k-ongoing-text: #071a0b;
-  --color-y2k-nav-hover: #5a5a7a;
+  --color-y2k-nav-hover: #4c4c70;
   --color-y2k-tile: #3a3a5a;
   --color-y2k-marquee-bg: #0a0a1a;
   --color-y2k-marquee-text: #00ff66;
   --color-y2k-counter-bg: #0a0a1a;
   --color-y2k-counter-text: #00ff66;
-  --color-y2k-brand-shadow: #8888aa;
-  --color-y2k-muted: #b0b0cc;
+  --color-y2k-muted: #c6c6e0;
 }
 
 @layer components {
@@ -85,13 +89,50 @@
       -10px 0;
   }
 
-  .y2k-page a:not(.y2k-nav-link):not(.y2k-btn):not(.y2k-brand):not(.y2k-brand-link) {
+  .y2k-page
+    a:not(.y2k-nav-link):not(.y2k-btn):not(.y2k-brand-link):not(
+      .y2k-skip-link
+    ) {
     color: var(--color-y2k-link);
     text-decoration: underline;
   }
 
-  .y2k-page a:not(.y2k-nav-link):not(.y2k-btn):not(.y2k-brand):not(.y2k-brand-link):visited {
+  .y2k-page
+    a:not(.y2k-nav-link):not(.y2k-btn):not(.y2k-brand-link):not(
+      .y2k-skip-link
+    ):visited {
     color: var(--color-y2k-visited);
+  }
+
+  .y2k-page :is(a, button, summary, input, textarea):focus-visible {
+    outline: 2px solid var(--color-y2k-focus);
+    outline-offset: 2px;
+  }
+
+  .y2k-page main:focus {
+    outline: none;
+  }
+
+  .y2k-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-y2k-text);
+    text-decoration: none;
+    background-color: var(--color-y2k-panel);
+    border: 2px solid;
+    border-color: var(--color-y2k-highlight) var(--color-y2k-shadow)
+      var(--color-y2k-shadow) var(--color-y2k-highlight);
+  }
+
+  .y2k-skip-link:focus-visible {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
   }
 
   .y2k-container {
@@ -124,6 +165,7 @@
   .y2k-title-bar {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.5rem;
     padding: 0.25rem 0.5rem;
     font-weight: 700;
@@ -138,7 +180,7 @@
   }
 
   .y2k-accent-text {
-    color: var(--color-y2k-title-start);
+    color: var(--color-y2k-accent);
   }
 
   .y2k-muted-text {
@@ -162,18 +204,6 @@
     display: block;
     width: 2.5rem;
     height: 2.5rem;
-  }
-
-  .y2k-brand {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    text-decoration: none;
-    background: linear-gradient(180deg, #ff00ff 0%, #0000ff 50%, #00ffff 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(1px 1px 0 var(--color-y2k-brand-shadow));
   }
 
   .y2k-btn,
@@ -500,7 +530,7 @@
     padding-bottom: 0.25rem;
     font-size: 0.8125rem;
     font-weight: 700;
-    color: var(--color-y2k-title-start);
+    color: var(--color-y2k-accent);
     border-bottom: 1px solid var(--color-y2k-highlight);
   }
 
@@ -549,7 +579,7 @@
   .y2k-skill-meme {
     display: block;
     font-weight: 700;
-    color: var(--color-y2k-title-start);
+    color: var(--color-y2k-accent);
   }
 
   .y2k-skill-real-name {
@@ -574,7 +604,7 @@
   }
 
   .y2k-skill-group-label--learning {
-    color: var(--color-y2k-title-start);
+    color: var(--color-y2k-accent);
   }
 
   .y2k-skill-tags {
@@ -608,22 +638,9 @@
       var(--color-y2k-highlight) var(--color-y2k-shadow);
   }
 
-  .y2k-opensource-title {
-    margin: 0;
-  }
-
-  .y2k-opensource-summary {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
   .y2k-portfolio-hero + .y2k-project-collection,
   .y2k-project-collection + .y2k-project-collection {
     margin-top: 0.75rem;
-  }
-
-  .y2k-title-bar {
-    justify-content:  space-between;
   }
 
   .y2k-portfolio-hero h1,
@@ -639,7 +656,7 @@
     margin: 0 0 0.5rem;
     font-family: "Courier New", Courier, monospace;
     font-weight: 700;
-    color: var(--color-y2k-title-start);
+    color: var(--color-y2k-accent);
   }
 
   .y2k-portfolio-intro {
@@ -707,7 +724,11 @@
     gap: 0.375rem;
     padding: 0.25rem 0.375rem;
     color: var(--color-y2k-title-text);
-    background: linear-gradient(90deg, var(--color-y2k-title-start), var(--color-y2k-title-end));
+    background: linear-gradient(
+      90deg,
+      var(--color-y2k-title-start),
+      var(--color-y2k-title-end)
+    );
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -761,9 +782,25 @@
     background: var(--color-y2k-ongoing);
   }
 
+  .y2k-project-status.is-maintenance {
+    color: var(--color-y2k-construction-text);
+    background: var(--color-y2k-construction);
+  }
+
+  .y2k-project-status.is-completed {
+    color: var(--color-y2k-title-text);
+    background: var(--color-y2k-title-start);
+  }
+
   .y2k-project-status.is-archived {
     color: var(--color-y2k-text);
     background: var(--color-y2k-panel);
+  }
+
+  .y2k-project-status.is-abandoned {
+    color: var(--color-y2k-muted);
+    background: var(--color-y2k-surface);
+    border-style: dashed;
   }
 
   .y2k-project-card__summary {

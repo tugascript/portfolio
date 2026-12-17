@@ -1,6 +1,7 @@
 ---
 import type { SkillsSection } from "./SkillsSection.astro";
 import SkillsSectionComponent from "./SkillsSection.astro";
+import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
 
 const languageSkills: SkillsSection = {
   category: "Languages I speak to computers",
@@ -70,10 +71,10 @@ const platformSkills: SkillsSection = {
 };
 ---
 
-<section id="all-skills">
+<section id="all-skills" aria-labelledby="all-skills-title">
   <div class="y2k-title-bar">
     <h2 id="all-skills-title">my-tech-stack.exe</h2>
-    <span aria-hidden="true">— <b>□</b> x</span>
+    <WindowsButtonDecoration />
   </div>
   <div class="y2k-panel">
     <SkillsSectionComponent {...languageSkills} />

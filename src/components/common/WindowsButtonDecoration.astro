@@ -1,1 +1,11 @@
-<span aria-hidden="true">— <b>□</b> x</span>
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class={className} aria-hidden="true">
+  — <b>□</b> x
+</span>

@@ -7,22 +7,26 @@ const name: string = "Afonso Barracha";
 
 const summary: string[][] = [
   [
-    "Southern European Quantitive Developer hopeful turned into the Pacific's most employable Software Engineer, personally endorsed by the PM himself!",
+    "Southern European Quantitative Developer hopeful turned into the Pacific's most employable Software Engineer, personally endorsed by the PM himself!",
     "At least in my dreams...",
   ],
   [
-    'After enough segfaults and null pointers, I moved from C and the interpreted snake language to fancier languages that you can read in the "My tech stack.exe" executable, in an infinite quest for employability.',
+    'After enough segfaults and null pointers, I moved from C and the interpreted snake language to fancier ones that you can read about in the "my-tech-stack.exe" executable, on an infinite quest for employability.',
   ],
   [
-    "Currently wrangling with a Digital Identity platform at MATTR because I once forgot my physical driver's licence and the bouncer didn't let me in.",
+    "I wrangled with a Digital Identity platform at MATTR because I once forgot my physical driver's licence and the bouncer wouldn't let me in.",
+    "Then I got banished to the shadow realm by Spark NZ along with 6k+ other soldiers, after what looked from a distance like a subsidiary Top General coup d'état.",
     "With the release of Windows XP, I've set my sights on ML/AI closer to the metal with Rust, C++ and Python.",
+  ],
+  [
+    "Currently prompting on top of Go, doing good new Agentic Software Engineering at a private finance management software company named Caruso.",
   ],
 ];
 
 const profilePictureDescription: string = "professionally-pondering.jpeg";
 ---
 
-<section id="my-summary">
+<section id="my-summary" aria-labelledby="my-summary-title">
   <div class="y2k-title-bar">
     <h2 id="my-summary-title">Who am I?</h2>
     <WindowsButtonDecoration />
@@ -35,6 +39,7 @@ const profilePictureDescription: string = "professionally-pondering.jpeg";
             src={profilePhoto}
             alt={`Portrait of ${name}`}
             class="aspect-[3/4] w-full object-cover object-top"
+            loading="eager"
             widths={[288, 576]}
             sizes="(min-width: 640px) 12rem, 100vw"
           />
@@ -45,11 +50,9 @@ const profilePictureDescription: string = "professionally-pondering.jpeg";
       </figure>
 
       <div class="min-w-0 flex-1">
-        {
-          summary.map((paragraph) => (
-            <p class="mb-3 last:mb-0">{paragraph.join(" ")}</p>
-          ))
-        }
+        {summary.map((paragraph) => (
+          <p class="mb-3 last:mb-0">{paragraph.join(" ")}</p>
+        ))}
       </div>
     </div>
   </div>

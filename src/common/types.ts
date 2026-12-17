@@ -33,6 +33,7 @@ export enum ProgrammingFramework {
   Actix = "Actix Web",
   Astro = "Astro",
   GRPC = "gRPC",
+  Mercurius = "Mercurius",
 }
 
 export enum Database {
@@ -50,12 +51,12 @@ export type CvDataDate = {
   readonly year: number;
 };
 
-type ContributionUrls = {
+export type ContributionUrls = {
   readonly pullRequestUrl: string;
   readonly issueUrl?: string;
-}
+};
 
-type OpenSourceProjectUrls = {
+export type OpenSourceProjectUrls = {
   readonly repositoryUrl?: string;
   readonly packageUrl?: string;
   readonly documentationUrl?: string;

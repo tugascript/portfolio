@@ -1,24 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ProjectCollection from "../components/portfolio/ProjectCollection.astro";
-import opensourceData from "../common/data/opensource.json";
-import type { OpenSourceProject } from "../common/types";
+import {
+  activeProjects,
+  allProjects,
+  featuredProjects,
+  projectLanguages,
+} from "../common/data/projects";
 import WindowsButtonDecoration from "../components/common/WindowsButtonDecoration.astro";
-import Devider from "../components/common/Devider.astro";
-
-const projects = (opensourceData as OpenSourceProject[]).toSorted((a, b) =>
-  b.startDate.year === a.startDate.year
-    ? (b.startDate.month ?? 0) - (a.startDate.month ?? 0)
-    : b.startDate.year - a.startDate.year,
-);
-const featuredProjects = projects.filter((project) => project.highlighted);
-const languages = new Set(projects.flatMap((project) => project.languages));
-const activeProjects = projects.filter((project) =>
-  ["Ongoing", "Maintenance"].includes(project.status),
-);
+import Divider from "../components/common/Divider.astro";
 ---
 
-<Layout title="Portfolio · TugaScript">
+<Layout
+  title="Portfolio · TugaScript"
+  description="Browse Afonso Barracha's open-source projects, stacks, and contributions in Go, Rust, TypeScript, Python, and Dart."
+>
   <section class="y2k-portfolio-hero" aria-labelledby="portfolio-title">
     <div class="y2k-title-bar">
       <h1 id="portfolio-title">portfolio.exe</h1>
@@ -32,14 +28,23 @@ const activeProjects = projects.filter((project) =>
         to the source.
       </p>
       <dl class="y2k-portfolio-stats" aria-label="Portfolio summary">
-        <div><dt>Projects</dt><dd>{projects.length}</dd></div>
-        <div><dt>Active</dt><dd>{activeProjects.length}</dd></div>
-        <div><dt>Languages</dt><dd>{languages.size}</dd></div>
+        <div>
+          <dt>Projects</dt>
+          <dd>{allProjects.length}</dd>
+        </div>
+        <div>
+          <dt>Active</dt>
+          <dd>{activeProjects.length}</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>{projectLanguages.size}</dd>
+        </div>
       </dl>
     </div>
   </section>
 
-  <Devider />
+  <Divider />
 
   <ProjectCollection
     id="featured-projects"
@@ -49,12 +54,12 @@ const activeProjects = projects.filter((project) =>
     featured
   />
 
-  <Devider />
+  <Divider />
 
   <ProjectCollection
     id="all-projects"
     title="All projects"
     eyebrow="More than 20 years in the future?! Sorted newest first."
-    projects={projects}
+    projects={allProjects}
   />
 </Layout>

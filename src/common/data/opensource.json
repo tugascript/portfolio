@@ -1,7 +1,7 @@
 [
   {
     "name": "Loan Calculator",
-    "summary": "Simple intervew take home project to calculate the monthly payment of a loan",
+    "summary": "Simple interview take-home project to calculate the monthly payment of a loan",
     "highlighted": false,
     "startDate": {
       "year": 2026,
@@ -14,29 +14,15 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "Go",
-    "languages": [
-      "Go"
-    ],
-    "frameworks": [
-      "gRPC"
-    ],
-    "databases": [
-      "PostgreSQL"
-    ],
-    "libraries": [
-      "pgx",
-      "gRPC-Gateway"
-    ],
-    "tools": [
-      "sqlc"
-    ],
+    "languages": ["Go"],
+    "frameworks": ["gRPC"],
+    "databases": ["PostgreSQL"],
+    "libraries": ["pgx", "gRPC-Gateway"],
+    "tools": ["sqlc"],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/loan_calculator"
     },
-    "tags": [
-      "Loan",
-      "Calculator"
-    ]
+    "tags": ["Loan", "Calculator"]
   },
   {
     "name": "My Fitness Tale",
@@ -49,33 +35,15 @@
     "status": "Ongoing",
     "role": "Author",
     "primaryLanguage": "Dart",
-    "languages": [
-      "Dart",
-      "SQL",
-      "Go"
-    ],
-    "frameworks": [
-      "Flutter",
-      "gRPC"
-    ],
-    "databases": [
-      "SQLite",
-      "PostgreSQL"
-    ],
-    "libraries": [
-      "Bloc",
-      "Sqlflite",
-      "go_router"
-    ],
+    "languages": ["Dart", "SQL", "Go"],
+    "frameworks": ["Flutter", "gRPC"],
+    "databases": ["SQLite", "PostgreSQL"],
+    "libraries": ["Bloc", "sqflite", "go_router"],
     "tools": [],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/offline-myfitnesstale"
     },
-    "tags": [
-      "Fitness",
-      "Workout",
-      "Tracker"
-    ]
+    "tags": ["Fitness", "Workout", "Tracker"]
   },
   {
     "name": "DevLogs",
@@ -88,38 +56,16 @@
     "status": "Ongoing",
     "role": "Author",
     "primaryLanguage": "Go",
-    "languages": [
-      "Go",
-      "SQL"
-    ],
-    "frameworks": [
-      "Fiber"
-    ],
-    "databases": [
-      "PostgreSQL",
-      "Redis",
-      "Vault"
-    ],
-    "libraries": [
-      "pgx",
-      "openbao",
-      "jwt",
-      "crypto",
-      "oauth2"
-    ],
-    "tools": [
-      "Podman",
-      "sqlc"
-    ],
+    "languages": ["Go", "SQL"],
+    "frameworks": ["Fiber"],
+    "databases": ["PostgreSQL", "Redis", "Vault"],
+    "libraries": ["pgx", "openbao", "jwt", "crypto", "oauth2"],
+    "tools": ["Podman", "sqlc"],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/devlogs",
       "devToSeriesUrl": "https://dev.to/tugascript/go-for-node-developers-creating-an-idp-from-scratch-set-up-29nh"
     },
-    "tags": [
-      "OAuth 2.0",
-      "IDP",
-      "MCP"
-    ]
+    "tags": ["OAuth 2.0", "IDP", "MCP"]
   },
   {
     "name": "Rust Keyword Extraction",
@@ -136,9 +82,7 @@
     "status": "Maintenance",
     "role": "Author",
     "primaryLanguage": "Rust",
-    "languages": [
-      "Rust"
-    ],
+    "languages": ["Rust"],
     "frameworks": [],
     "databases": [],
     "libraries": [],
@@ -149,15 +93,11 @@
       "documentationUrl": "https://docs.rs/keyword_extraction/1.5.0/keyword_extraction",
       "devToSeriesUrl": "https://dev.to/tugascript/series/22447"
     },
-    "tags": [
-      "NLP",
-      "Keyword Extraction",
-      "Text Extraction"
-    ]
+    "tags": ["NLP", "Keyword Extraction", "Text Extraction"]
   },
   {
     "name": "NestJS GraphQL",
-    "summary": "Enhancements to the NestJS GraphQL Mercurius integration, adding hooks and pluggins support",
+    "summary": "Enhancements to the NestJS GraphQL Mercurius integration, adding hooks and plugins support",
     "highlighted": false,
     "startDate": {
       "year": 2022,
@@ -170,14 +110,8 @@
     "status": "Completed",
     "role": "Contributor",
     "primaryLanguage": "TypeScript",
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "NestJS",
-      "Fastify",
-      "Mercurius"
-    ],
+    "languages": ["TypeScript"],
+    "frameworks": ["NestJS", "Fastify", "Mercurius"],
     "databases": [],
     "libraries": [],
     "tools": [],
@@ -195,12 +129,7 @@
         }
       ]
     },
-    "tags": [
-      "GraphQL",
-      "NestJS",
-      "Fastify",
-      "Mercurius"
-    ]
+    "tags": ["GraphQL", "NestJS", "Fastify", "Mercurius"]
   },
   {
     "name": "NestJS Authentication with OAuth 2.0",
@@ -217,34 +146,16 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "TypeScript",
-    "languages": [
-      "TypeScript",
-      "SQL"
-    ],
-    "frameworks": [
-      "NestJS",
-      "Express",
-      "Fastify",
-      "Apollo Server"
-    ],
-    "databases": [
-      "PostgreSQL",
-      "Redis"
-    ],
-    "libraries": [
-      "jwt"
-    ],
-    "tools": [
-      "Node.js"
-    ],
+    "languages": ["TypeScript", "SQL"],
+    "frameworks": ["NestJS", "Express", "Fastify", "Apollo Server"],
+    "databases": ["PostgreSQL", "Redis"],
+    "libraries": ["jwt"],
+    "tools": ["Node.js"],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/nestjs-oauth",
       "devToSeriesUrl": "https://dev.to/tugascript/series/21297"
     },
-    "tags": [
-      "Authentication",
-      "OAuth 2.0"
-    ]
+    "tags": ["Authentication", "OAuth 2.0"]
   },
   {
     "name": "NestJS GraphQL Chat",
@@ -261,33 +172,16 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "TypeScript",
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "NestJS",
-      "Express",
-      "Apollo Server"
-    ],
-    "libraries": [
-      "React"
-    ],
-    "databases": [
-      "Redis",
-      "PostgreSQL"
-    ],
-    "tools": [
-      "Node.js",
-      "GraphQL"
-    ],
+    "languages": ["TypeScript"],
+    "frameworks": ["NestJS", "Express", "Apollo Server"],
+    "libraries": ["React"],
+    "databases": ["Redis", "PostgreSQL"],
+    "tools": ["Node.js", "GraphQL"],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/nestjs-graphql-chat",
       "hackathonUrl": "https://dev.to/tugascript/ephemeral-chats-2ici"
     },
-    "tags": [
-      "Chat",
-      "GraphQL"
-    ]
+    "tags": ["Chat", "GraphQL"]
   },
   {
     "name": "ETC Academy",
@@ -304,34 +198,15 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "TypeScript",
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "NestJS",
-      "Express",
-      "Apollo Server"
-    ],
-    "databases": [
-      "PostgreSQL",
-      "Redis"
-    ],
-    "libraries": [
-      "Apollo Gateway",
-      "MikroORM"
-    ],
-    "tools": [
-      "Node.js",
-      "GraphQL"
-    ],
+    "languages": ["TypeScript"],
+    "frameworks": ["NestJS", "Express", "Apollo Server"],
+    "databases": ["PostgreSQL", "Redis"],
+    "libraries": ["Apollo Gateway", "MikroORM"],
+    "tools": ["Node.js", "GraphQL"],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/etc-academy-monorepo"
     },
-    "tags": [
-      "Education",
-      "Platform",
-      "Microservices"
-    ]
+    "tags": ["Education", "Platform", "Microservices"]
   },
   {
     "name": "Flutter Slider",
@@ -348,31 +223,16 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "Dart",
-    "languages": [
-      "Dart",
-      "TypeScript"
-    ],
-    "frameworks": [
-      "Flutter",
-      "NestJS",
-      "Express",
-      "Apollo Server"
-    ],
-    "databases": [
-      "PostgreSQL"
-    ],
+    "languages": ["Dart", "TypeScript"],
+    "frameworks": ["Flutter", "NestJS", "Express", "Apollo Server"],
+    "databases": ["PostgreSQL"],
     "libraries": [],
-    "tools": [
-      "Flutter"
-    ],
+    "tools": [],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/flutter-slider",
       "hackathonUrl": "https://devpost.com/software/flutter-slider-ut4cr1"
     },
-    "tags": [
-      "Puzzle",
-      "Game"
-    ]
+    "tags": ["Puzzle", "Game"]
   },
   {
     "name": "Basic Image Editor",
@@ -389,24 +249,14 @@
     "status": "Archived",
     "role": "Author",
     "primaryLanguage": "TypeScript",
-    "languages": [
-      "TypeScript"
-    ],
-    "frameworks": [
-      "Next.js"
-    ],
+    "languages": ["TypeScript"],
+    "frameworks": ["Next.js"],
     "databases": [],
-    "libraries": [
-      "React",
-      "Redux"
-    ],
+    "libraries": ["React", "Redux"],
     "tools": [],
     "urls": {
       "repositoryUrl": "https://github.com/tugascript/basic-image-editor"
     },
-    "tags": [
-      "Image",
-      "Editor"
-    ]
+    "tags": ["Image", "Editor"]
   }
 ]

@@ -3,9 +3,9 @@ import UnderConstruction from "./UnderConstruction.astro";
 import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
 ---
 
-<section id="contact-joke">
+<section id="contact-joke" aria-labelledby="contact-joke-title">
   <div class="y2k-title-bar">
-    <h2 id="contact-joke-title" aria-label="Meanwhile">Error.exe</h2>
+    <h2 id="contact-joke-title">Error.exe</h2>
     <WindowsButtonDecoration />
   </div>
 
@@ -19,13 +19,23 @@ import WindowsButtonDecoration from "../common/WindowsButtonDecoration.astro";
       <UnderConstruction />
 
       <p class="y2k-contact-joke__cta">
-        While you wait, why don't you contact me on <a
+        While you wait, why don't you contact me on{" "}
+        <a
           href="https://www.linkedin.com/in/afonso-barracha/"
-          target="_blank">LinkedIn</a
-        >, or check out my <a
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        , or check out my{" "}
+        <a
           href="https://nz.seek.com/profiles/afonso-barracha-cn01p7463z"
-          target="_blank">SEEK profile</a
-        > if you're here to offer me dollars?
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          SEEK profile
+        </a>{" "}
+        if you're here to offer me dollars?
       </p>
     </div>
   </div>

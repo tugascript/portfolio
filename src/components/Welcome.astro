@@ -1,23 +1,18 @@
 ---
 import AboutMe from "./cv/AboutMe.astro";
 import MySummary from "./cv/MySummary.astro";
-import Devider from "./common/Devider.astro";
+import Divider from "./common/Divider.astro";
 import AllSkills from "./cv/AllSkills.astro";
 import ProjectCollection from "./portfolio/ProjectCollection.astro";
-import opensourceData from "../common/data/opensource.json";
-import type { OpenSourceProject } from "../common/types";
-
-const featuredProjects = (opensourceData as OpenSourceProject[]).filter(
-  (project) => project.highlighted,
-);
+import { featuredProjects } from "../common/data/projects";
 ---
 
 <AboutMe />
-<Devider />
+<Divider />
 <MySummary />
-<Devider />
+<Divider />
 <AllSkills />
-<Devider />
+<Divider />
 <ProjectCollection
   id="featured-projects"
   title="Free work I've done"

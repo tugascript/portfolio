@@ -23,11 +23,11 @@ The guestbook on the contact page is intentionally decorative and does not submi
 
 ## Routes
 
-| Route | Description |
-| --- | --- |
-| `/` | Introduction, profile summary, skills, and featured projects |
-| `/portfolio` | Complete open-source project archive, sorted newest first |
-| `/contact` | Contact links and the decorative guestbook |
+| Route        | Description                                                  |
+| ------------ | ------------------------------------------------------------ |
+| `/`          | Introduction, profile summary, skills, and featured projects |
+| `/portfolio` | Complete open-source project archive, sorted newest first    |
+| `/contact`   | Contact links and the decorative guestbook                   |
 
 ## Getting started
 
@@ -59,15 +59,18 @@ yarn astro dev stop
 
 ## Commands
 
-| Command | Action |
-| --- | --- |
+| Command                       | Action                                               |
+| ----------------------------- | ---------------------------------------------------- |
 | `yarn astro dev --background` | Start the local development server in the background |
-| `yarn astro dev status` | Check the background server status |
-| `yarn astro dev logs` | Read the background server logs |
-| `yarn astro dev stop` | Stop the background server |
-| `yarn build` | Create the production build in `dist/` |
-| `yarn preview` | Preview the production build locally |
-| `yarn astro -- --help` | Show the Astro CLI help |
+| `yarn astro dev status`       | Check the background server status                   |
+| `yarn astro dev logs`         | Read the background server logs                      |
+| `yarn astro dev stop`         | Stop the background server                           |
+| `yarn build`                  | Create the production build in `dist/`               |
+| `yarn preview`                | Preview the production build locally                 |
+| `yarn run check`              | Run Astro and TypeScript type-checking               |
+| `yarn format`                 | Format files with Prettier                           |
+| `yarn format:check`           | Check formatting without writing changes             |
+| `yarn astro -- --help`        | Show the Astro CLI help                              |
 
 ## Project structure
 
@@ -77,14 +80,14 @@ yarn astro dev stop
 ├── src/
 │   ├── assets/              # Images and SVG artwork processed by Astro
 │   ├── common/
-│   │   ├── data/            # Portfolio project data
+│   │   ├── data/            # Portfolio project JSON and validated loader
 │   │   └── types.ts         # Shared project types and enums
-│   ├── components/
+│   ├── components/          # Navigation, theme toggle, and page sections
 │   │   ├── common/          # Shared retro UI decorations
 │   │   ├── contact/         # Contact page sections
 │   │   ├── cv/              # Profile and skills sections
 │   │   └── portfolio/       # Project collection and card components
-│   ├── layouts/             # Shared page shell, navigation, and footer
+│   ├── layouts/             # Shared page shell and footer
 │   ├── pages/               # File-based routes
 │   └── styles/global.css    # Tailwind import, theme tokens, and site styles
 ├── astro.config.mjs
@@ -93,7 +96,7 @@ yarn astro dev stop
 
 ## Updating the portfolio
 
-Open-source projects are defined in [`src/common/data/opensource.json`](src/common/data/opensource.json). Each entry follows the `OpenSourceProject` type in [`src/common/types.ts`](src/common/types.ts).
+Open-source projects are defined in [`src/common/data/opensource.json`](src/common/data/opensource.json) and validated and sorted by [`src/common/data/projects.ts`](src/common/data/projects.ts). Each entry follows the `OpenSourceProject` type in [`src/common/types.ts`](src/common/types.ts).
 
 - Set `highlighted` to `true` to show a project in the featured collections.
 - Use `status` and `role` values declared in the shared enums.

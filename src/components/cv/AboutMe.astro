@@ -10,19 +10,21 @@ type AboutMe = {
 
 const aboutMe: AboutMe = {
   name: "Afonso Barracha",
-  location: "NZ's biggest non-capital city (Auckland)",
-  jobTitle: "Software Writter With Some Seniority",
-  subtitle: "Microservices design & some security stuff",
+  location: "NZ's biggest non-capital city",
+  jobTitle: "Experienced AI Babysitter",
+  subtitle: "Trad coding & prompt maxing depending on the occasion",
 };
 ---
 
-<section id="about-me">
+<section id="about-me" aria-labelledby="about-me-title">
   <div class="y2k-title-bar">
-    <h2 id="about-me-title">Kia ora, I'm...</h2>
+    <span>Kia ora, I'm...</span>
     <WindowsButtonDecoration />
   </div>
   <div class="y2k-panel">
-    <h1 class="text-2xl font-bold">{aboutMe.name}</h1>
+    <h1 id="about-me-title" class="text-2xl font-bold">
+      {aboutMe.name}
+    </h1>
     <p class="y2k-accent-text mt-1 font-bold">{aboutMe.jobTitle}</p>
     <p class="mt-1 y2k-muted-text">
       <span aria-hidden="true">☞ </span>
@@ -33,9 +35,8 @@ const aboutMe: AboutMe = {
 
   <div class="y2k-marquee-wrap mt-2" aria-hidden="true">
     <div class="y2k-marquee-inner">
-      ★ {aboutMe.jobTitle} ★ {aboutMe.subtitle} ★ Welcome to TugaScript ★ {
-        aboutMe.jobTitle
-      } ★ {aboutMe.subtitle} ★
+      ★ {aboutMe.jobTitle} ★ {aboutMe.subtitle} ★ Welcome to TugaScript ★{" "}
+      {aboutMe.jobTitle} ★ {aboutMe.subtitle} ★
     </div>
   </div>
 </section>

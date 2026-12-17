@@ -1,8 +1,8 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import introIcon from "../assets/intro.svg?raw";
-import contactIcon from "../assets/contact.svg?raw";
-import portfolioIcon from "../assets/portfolio.svg?raw";
+import IntroIcon from "../assets/intro.svg";
+import ContactIcon from "../assets/contact.svg";
+import PortfolioIcon from "../assets/portfolio.svg";
 
 type NavItem = {
   readonly label: string;
@@ -15,44 +15,47 @@ const navItems: NavItem[] = [
   { label: "Contact Me", href: "/contact" },
 ];
 
-const path = Astro.url.pathname;
-const isActive = (href: string): boolean =>
-  href === "/" ? path === "/" : path.startsWith(href);
+const rawPath = Astro.url.pathname;
+const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
 
-const getIcon = (pathname: string): string => {
-  if (pathname === "/") return introIcon;
-  if (pathname.startsWith("/contact")) return contactIcon;
-  if (pathname.startsWith("/portfolio")) return portfolioIcon;
-  return introIcon;
+const matchesRoute = (pathname: string, href: string): boolean =>
+  href === "/"
+    ? pathname === "/"
+    : pathname === href || pathname.startsWith(`${href}/`);
+
+const getBrandIcon = (pathname: string) => {
+  if (matchesRoute(pathname, "/contact")) return ContactIcon;
+  if (matchesRoute(pathname, "/portfolio")) return PortfolioIcon;
+  return IntroIcon;
 };
+
+const BrandIcon = getBrandIcon(path);
 ---
 
 <header>
   <nav class="y2k-navbar" aria-label="Main navigation">
-    <a href="/" class="y2k-brand-link">
-      <span
-        class="y2k-brand-icon"
-        aria-hidden="true"
-        set:html={getIcon(path)}
-      />
+    <a href="/" class="y2k-brand-link" aria-label="TugaScript home">
+      <span class="y2k-brand-icon" aria-hidden="true">
+        <BrandIcon />
+      </span>
     </a>
 
     <div class="y2k-nav-end">
       <div id="main-nav-menu" class="y2k-nav-menu-panel">
         <ul class="y2k-nav-list">
-          {
-            navItems.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  class="y2k-nav-link"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))
-          }
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={
+                  matchesRoute(path, item.href) ? "page" : undefined
+                }
+                class="y2k-nav-link"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -72,7 +75,9 @@ const getIcon = (pathname: string): string => {
             </span>
           </button>
         </li>
-        <ThemeToggle />
+        <li>
+          <ThemeToggle />
+        </li>
       </ul>
     </div>
   </nav>
@@ -80,7 +85,11 @@ const getIcon = (pathname: string): string => {
 
 <script is:inline>
   (function () {
-    if (sessionStorage.getItem("nav-menu-open") !== "true") return;
+    var wasOpen = false;
+    try {
+      wasOpen = sessionStorage.getItem("nav-menu-open") === "true";
+    } catch {}
+    if (!wasOpen) return;
 
     var panel = document.getElementById("main-nav-menu");
     var toggle = document.getElementById("nav-menu-toggle");
@@ -97,6 +106,20 @@ const getIcon = (pathname: string): string => {
 
   let navMenuController: AbortController | null = null;
 
+  function readMenuOpenState(): boolean {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function writeMenuOpenState(open: boolean) {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, String(open));
+    } catch {}
+  }
+
   function setNavMenuOpen(
     toggle: HTMLButtonElement,
     panel: HTMLElement,
@@ -107,7 +130,7 @@ const getIcon = (pathname: string): string => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     if (persist) {
-      sessionStorage.setItem(STORAGE_KEY, String(open));
+      writeMenuOpenState(open);
     }
   }
 
@@ -123,8 +146,7 @@ const getIcon = (pathname: string): string => {
     const nav = document.querySelector(".y2k-navbar");
     if (!toggle || !panel || !nav) return;
 
-    const wasOpen = sessionStorage.getItem(STORAGE_KEY) === "true";
-    setNavMenuOpen(toggle, panel, wasOpen, false);
+    setNavMenuOpen(toggle, panel, readMenuOpenState(), false);
 
     toggle.addEventListener(
       "click",
@@ -139,8 +161,12 @@ const getIcon = (pathname: string): string => {
     document.addEventListener(
       "keydown",
       (event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && panel.classList.contains("is-open")) {
+          const focusInsideMenu = panel.contains(document.activeElement);
           setNavMenuOpen(toggle, panel, false);
+          if (focusInsideMenu) {
+            toggle.focus();
+          }
         }
       },
       { signal },

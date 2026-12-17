@@ -2,13 +2,16 @@
 import Layout from "../layouts/Layout.astro";
 import GuestbookForm from "../components/contact/GuestbookForm.astro";
 import ContactJoke from "../components/contact/ContactJoke.astro";
-import Devider from "../components/common/Devider.astro";
+import Divider from "../components/common/Divider.astro";
 ---
 
-<Layout title="Contact Me · TugaScript">
+<Layout
+  title="Contact Me · TugaScript"
+  description="Contact Afonso Barracha via LinkedIn or SEEK, and view the retro Y2K guestbook."
+>
   <GuestbookForm />
 
-  <Devider />
+  <Divider />
 
   <ContactJoke />
 </Layout>
