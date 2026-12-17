@@ -97,8 +97,7 @@ const menuLabels = [
             <button
               type="button"
               class="y2k-win-btn"
-              data-win-close="Netscape Navigator"
-              data-close-message="Access Denied: Cannot close Netscape Navigator in Guest Mode."
+              data-browser-close
               aria-label="Close Netscape Navigator"
               title="Close Netscape Navigator"
             >
@@ -140,6 +139,27 @@ const menuLabels = [
             <span>Internet zone</span>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div id="y2k-closed-desktop" class="y2k-closed-desktop" hidden>
+      <button
+        type="button"
+        class="y2k-desktop-shortcut"
+        data-browser-reopen
+        aria-label="Reopen TugaScript in Netscape Navigator"
+      >
+        <PixelIcon name="globe" size={32} />
+        <span class="y2k-desktop-shortcut__label">TugaScript.html</span>
+      </button>
+
+      <div class="y2k-desktop-toast" role="status" aria-live="polite">
+        <p class="y2k-desktop-toast__title">Netscape Navigator closed</p>
+        <p class="y2k-desktop-toast__hint">
+          Your browser blocked closing this tab automatically - press
+          <kbd>Ctrl+W</kbd> / <kbd>⌘W</kbd> to close it, or click
+          <strong>TugaScript.html</strong> to relaunch.
+        </p>
       </div>
     </div>
 
@@ -582,6 +602,33 @@ const menuLabels = [
         showStatusMessage(`Opened Properties: ${data.name}`);
       }
 
+      function setBrowserClosed(closed: boolean) {
+        const container = document.querySelector(".y2k-container");
+        const desktop = document.getElementById("y2k-closed-desktop");
+        if (
+          !(container instanceof HTMLElement) ||
+          !(desktop instanceof HTMLElement)
+        ) {
+          return;
+        }
+
+        container.hidden = closed;
+        desktop.hidden = !closed;
+
+        if (closed) {
+          const reopen = desktop.querySelector("[data-browser-reopen]");
+          if (reopen instanceof HTMLButtonElement) {
+            reopen.focus();
+          }
+        } else {
+          const main = document.getElementById("main-content");
+          if (main instanceof HTMLElement) {
+            main.focus();
+          }
+          showStatusMessage("Netscape Navigator relaunched");
+        }
+      }
+
       function initShellInteractions() {
         shellController?.abort();
         shellController = new AbortController();
@@ -653,6 +700,25 @@ const menuLabels = [
             const maxBtn = target.closest("[data-win-maximize]");
             if (maxBtn instanceof HTMLButtonElement) {
               setWindowMaximized(!isWindowMaximized());
+              return;
+            }
+
+            const browserCloseBtn = target.closest("[data-browser-close]");
+            if (browserCloseBtn instanceof HTMLButtonElement) {
+              try {
+                window.close();
+              } catch {}
+              window.setTimeout(() => {
+                if (!window.closed) {
+                  setBrowserClosed(true);
+                }
+              }, 120);
+              return;
+            }
+
+            const reopenBtn = target.closest("[data-browser-reopen]");
+            if (reopenBtn instanceof HTMLButtonElement) {
+              setBrowserClosed(false);
               return;
             }
 
